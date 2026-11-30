@@ -1421,7 +1421,7 @@
         missCooldown: 2,
         missLabel: '2 nếu hụt',
         validPhases: ['PREFLOP'],
-        desc: 'Đặt bẫy ẩn lên tối đa 2 người chơi khác nhau (có thể gồm bản thân). Cướp 100% điểm cược của kẻ thuộc Nhóm Chỉ Định nhắm vào bất kỳ người mang bẫy. Bẫy hụt (không ai nhắm): phạt 50% vào Pot, không lộ vai (CD còn 2 ván).',
+        desc: 'Chỉ dùng được khi chưa úp bài và đã đặt cược. Đặt bẫy ẩn lên tối đa 2 người chơi khác nhau (có thể gồm bản thân). Cướp 100% điểm cược của kẻ thuộc Nhóm Chỉ Định nhắm vào bất kỳ người mang bẫy. Bẫy hụt (không ai nhắm): phạt 50% vào Pot, không lộ vai (CD còn 2 ván).',
         timingText: `${phaseLabel('PREFLOP')}`,
         badgeBg: '#fef3c7'
       },
@@ -2663,7 +2663,7 @@
         { t: 'Thử ngay!', b: 'Chơi tới <strong>Chốt Cược (Pre-Showdown)</strong>. Bật <strong>👁️ Vai bot: HIỆN</strong>: bot nào có dấu <strong>✨</strong> là đã dùng chiêu ván này — đó chính là điều kiện để Chỉ Điểm trúng. Ván này chọn bot có ✨ (đúng), ván sau thử chọn bot không có ✨ (sai) để thấy khác biệt ở bảng Kết Quả. Khi tắt hiện vai, bạn phải đoán bằng nhật ký và thông báo.' }
       ],
       ke_phan_don: [
-        { t: 'Đặt bẫy ở Chia Bài (Pre-Flop)', b: 'Chỉ dùng được ở <strong>Chia Bài (Pre-Flop)</strong> (đầu ván). Chọn <strong>tối đa 2 người chơi khác nhau</strong> (có thể gồm cả <strong>bản thân</strong>) làm người "mang bẫy", rồi bấm <strong>Xác nhận đặt bẫy</strong>. Bẫy ẩn hoàn toàn cho tới khi kết thúc ván. Hồi chiêu <strong>4 ván</strong>.' },
+        { t: 'Đặt bẫy ở Chia Bài (Pre-Flop)', b: 'Chỉ dùng được ở <strong>Chia Bài (Pre-Flop)</strong> (đầu ván), sau khi bạn <strong>đã đặt cược</strong> (blind hoặc Theo/Tố) và chưa úp bài. Chọn <strong>tối đa 2 người chơi khác nhau</strong> (có thể gồm cả <strong>bản thân</strong>) làm người "mang bẫy", rồi bấm <strong>Xác nhận đặt bẫy</strong>. Bẫy ẩn hoàn toàn cho tới khi kết thúc ván. Hồi chiêu <strong>4 ván</strong>.' },
         { t: 'Bẫy trúng hay hụt?', b: '<strong>Trúng</strong>: có người thuộc <strong>Nhóm Chỉ Định</strong> (Thiên Nhãn, Phá Rối, Chỉ Điểm) nhắm vào <strong>bất kỳ người mang bẫy</strong> → bạn cướp <strong>100% điểm cược</strong> của từng kẻ tấn công (mỗi kẻ bị cướp 1 lần); bạn lộ vai, họ lộ [Nhóm Chỉ Định] (kể cả Chỉ Điểm: chỉ lộ nhóm, không lộ vai).<br><strong>Hụt</strong>: không ai nhắm vào người mang bẫy nào → bạn bị phạt <strong>50% điểm cược</strong> vào Pot, không lộ vai, hồi chiêu còn <strong>2 ván</strong>.' },
         { t: 'Thử ngay!', b: '1) Ở Chia Bài (Pre-Flop), thử đặt bẫy lên <strong>chính mình + 1 bot cược nhiều</strong>, ván sau thử 2 bot khác nhau.<br>2) Bật <strong>👁️ Vai bot: HIỆN</strong> để biết bot nào thuộc Nhóm Chỉ Định và đoán họ nhắm ai.<br>3) Xem <strong>Bước 1</strong> trong bảng Kết Quả để biết bẫy trúng hay hụt.' }
       ],
@@ -3020,8 +3020,8 @@
       if (p.usedSkillThisHand || p.cooldown > 0) return false;
       const role = ROLES[p.roleId];
       if (!role) return false;
-      // Kẻ Chỉ Điểm chỉ dùng được khi còn trong ván (chưa úp bài) và đã đặt cược
-      if (p.roleId === 'nguoi_chi_diem' && (p.folded || !(p.handBet > 0))) return false;
+      // Kẻ Chỉ Điểm và Người Phản Đòn chỉ dùng được khi còn trong ván (chưa úp bài) và đã đặt cược
+      if ((p.roleId === 'nguoi_chi_diem' || p.roleId === 'ke_phan_don') && (p.folded || !(p.handBet > 0))) return false;
       return role.validPhases.includes(r.phase);
     }
 
@@ -3215,21 +3215,31 @@
     }
 
     function runBotTurnOnRoom(r, bot) {
+      runBotTurnCore(r, bot);
+      // Người Phản Đòn phải đặt cược xong mới dùng được chiêu -> thử đặt bẫy sau khi bot đã cược
+      if (bot.roleId === 'ke_phan_don' && canPlayerCastSkillOnRoom(r, bot) && Math.random() < 0.5) botCastTrap(r, bot);
+    }
+
+    function botCastTrap(r, bot) {
+      // Đặt bẫy tối đa 2 người khác nhau: ưu tiên bản thân + người nhiều điểm nhất, hoặc ngẫu nhiên
+      const candidates = r.players.filter(p => !p.eliminated && !p.folded && !p.left);
+      let picks = [];
+      if (Math.random() < 0.5) {
+        const richest = candidates.filter(p => p.uid !== bot.uid).sort((a, b) => b.points - a.points)[0];
+        picks = richest ? [bot, richest] : [bot];
+      } else {
+        const shuffled = [...candidates].sort(() => Math.random() - 0.5);
+        picks = shuffled.slice(0, Math.min(2, shuffled.length));
+      }
+      const uids = [...new Set(picks.map(p => p.uid))];
+      executeSkillOnRoom(r, bot, null, uids.length > 0 ? uids : [bot.uid]);
+    }
+
+    function runBotTurnCore(r, bot) {
       if (canPlayerCastSkillOnRoom(r, bot) && Math.random() < 0.38) {
         const others = r.players.filter(p => !p.eliminated && !p.folded && p.uid !== bot.uid);
         if (bot.roleId === 'ke_phan_don') {
-          // Đặt bẫy tối đa 2 người khác nhau: ưu tiên bản thân + người nhiều điểm nhất, hoặc ngẫu nhiên
-          const candidates = r.players.filter(p => !p.eliminated && !p.folded && !p.left);
-          let picks = [];
-          if (Math.random() < 0.5) {
-            const richest = candidates.filter(p => p.uid !== bot.uid).sort((a, b) => b.points - a.points)[0];
-            picks = richest ? [bot, richest] : [bot];
-          } else {
-            const shuffled = [...candidates].sort(() => Math.random() - 0.5);
-            picks = shuffled.slice(0, Math.min(2, shuffled.length));
-          }
-          const uids = [...new Set(picks.map(p => p.uid))];
-          executeSkillOnRoom(r, bot, null, uids.length > 0 ? uids : [bot.uid]);
+          botCastTrap(r, bot);
         } else if ((bot.roleId === 'thien_nhan' || bot.roleId === 'ke_pha_roi') && others.length > 0) {
           const target = others[Math.floor(Math.random() * others.length)];
           executeSkillOnRoom(r, bot, target.uid);
@@ -3853,10 +3863,10 @@
         } else if (me.cooldown > 0) {
           skillNameEl.textContent = `Hồi chiêu: ${me.cooldown} ván`;
           skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
-        } else if (me.roleId === 'nguoi_chi_diem' && me.folded) {
+        } else if ((me.roleId === 'nguoi_chi_diem' || me.roleId === 'ke_phan_don') && me.folded) {
           skillNameEl.textContent = 'Đã úp bài';
           skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
-        } else if (me.roleId === 'nguoi_chi_diem' && !(me.handBet > 0)) {
+        } else if ((me.roleId === 'nguoi_chi_diem' || me.roleId === 'ke_phan_don') && !(me.handBet > 0)) {
           skillNameEl.textContent = 'Cần đặt cược';
           skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
         } else if (!myRole.validPhases.includes(roomData.phase)) {
