@@ -259,12 +259,11 @@
     .flip-card-inner {
       position: relative;
       width: 100%;
-      min-height: 500px;
+      min-height: 365px;
       transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
     .flip-card-inner.flipped { transform: rotateY(180deg); }
-    @media (min-width: 640px) { .flip-card-inner { min-height: 460px; } }
     .flip-face {
       position: absolute;
       inset: 0;
@@ -519,7 +518,7 @@
               </div>
               <p id="draw-role-desc" class="text-xs sm:text-sm text-[#3a233c] font-bold leading-relaxed bg-[#fef6e4] p-3 rounded-2xl border-2 border-[#3a233c]/25"></p>
             </div>
-            <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#3a233c]/20 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] font-extrabold text-[#6b4c6e]">
+            <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#3a233c]/20 flex items-center justify-between text-[11px] font-extrabold text-[#6b4c6e]">
               <span>⏱️ Thời điểm dùng:</span>
               <strong id="draw-role-timing" class="text-[#269963]"></strong>
             </div>
@@ -563,7 +562,7 @@
         <div id="hud-turn-timer" class="hidden px-3 py-1 rounded-full bg-[#ff8fa3] border-2 border-[#3a233c] text-white text-xs font-extrabold shadow-[0_2px_0_#3a233c]">
           ⏱️ 25s
         </div>
-        <div id="hud-phase" class="hidden px-3 py-1 rounded-full bg-[#6ee7b7] border-2 border-[#3a233c] text-[#3a233c] text-xs font-extrabold uppercase tracking-wide shadow-[0_2px_0_#3a233c]">
+        <div id="hud-phase" class="px-3 py-1 rounded-full bg-[#6ee7b7] border-2 border-[#3a233c] text-[#3a233c] text-xs font-extrabold uppercase tracking-wide shadow-[0_2px_0_#3a233c]">
           Chia Bài (Pre-Flop)
         </div>
         <button onclick="toggleMute()" class="btn-chibi btn-cream px-2.5 py-1.5 rounded-xl text-xs" title="Âm thanh">
@@ -571,9 +570,6 @@
         </button>
         <button onclick="openRulesModal()" class="btn-chibi btn-sunny px-3 py-1.5 rounded-xl text-xs">
           📖 Luật
-        </button>
-        <button onclick="openRankingModal()" class="btn-chibi btn-sky px-3 py-1.5 rounded-xl text-xs">
-          🏆 Hạng bài
         </button>
         <button onclick="leaveRoom()" class="btn-chibi btn-coral px-3 py-1.5 rounded-xl text-xs">
           🚪 Thoát
@@ -584,8 +580,8 @@
     <!-- Practice mode control bar (only visible in practice mode) -->
     <div id="practice-bar" class="hidden bg-[#f3e8ff] border-b-[3px] border-[#3a233c] px-3 sm:px-5 py-2 flex flex-wrap items-center gap-2 text-[11px] font-extrabold text-[#3a233c]">
       <span class="px-2.5 py-0.5 rounded-full bg-[#c77dff] text-white border-2 border-[#3a233c]">🧪 CHƠI THỬ</span>
-      <button id="btn-prac-roles" onclick="togglePracticeRoles()" class="btn-chibi btn-cream px-3 py-1 rounded-xl text-[11px]">👁️ Vai bot: ẨN</button>
-      <button id="btn-prac-cards" onclick="togglePracticeCards()" class="btn-chibi btn-cream px-3 py-1 rounded-xl text-[11px]">🃏 Bài bot: ẨN</button>
+      <button id="btn-prac-roles" onclick="togglePracticeRoles()" class="btn-chibi btn-mint px-3 py-1 rounded-xl text-[11px]">👁️ Vai bot: HIỆN</button>
+      <button id="btn-prac-cards" onclick="togglePracticeCards()" class="btn-chibi btn-mint px-3 py-1 rounded-xl text-[11px]">🃏 Bài bot: HIỆN</button>
       <button onclick="openPracticeTutorial()" class="btn-chibi btn-sunny px-3 py-1 rounded-xl text-[11px]">📘 Hướng dẫn</button>
       <button onclick="openPracticeSetup()" class="btn-chibi btn-sky px-3 py-1 rounded-xl text-[11px]">🔄 Chơi lại / Đổi vai</button>
       <span id="practice-coach" class="w-full lg:w-auto lg:flex-1 text-[#6b4c6e]"></span>
@@ -597,18 +593,9 @@
       <div class="flex-1 flex flex-col justify-between gap-3">
 
         <!-- Table Area -->
-        <div class="relative flex-1 sm:min-h-[500px] flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 py-1 sm:py-8 px-0 sm:px-2">
-          <!-- Mobile: ghế đối thủ xếp hàng ngang phía trên/dưới bàn (không đè bài chung). Desktop: sm:contents -> ghế đặt tuyệt đối quanh bàn -->
-          <div class="order-1 flex sm:contents justify-center items-start gap-1.5 pt-9 px-1">
-            <div id="seat-2" class="hidden sm:absolute sm:left-5 sm:top-2 z-10 flex-1 min-w-0 max-w-[170px] sm:flex-none sm:max-w-none sm:w-[178px]"></div>
-            <div id="seat-3" class="hidden sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:top-0 z-10 flex-1 min-w-0 max-w-[170px] sm:flex-none sm:max-w-none sm:w-[184px]"></div>
-            <div id="seat-4" class="hidden sm:absolute sm:right-5 sm:top-2 z-10 flex-1 min-w-0 max-w-[170px] sm:flex-none sm:max-w-none sm:w-[178px]"></div>
-          </div>
+        <div class="relative flex-1 min-h-[455px] sm:min-h-[500px] flex items-center justify-center py-8 px-2">
           <!-- Oval Mint-Emerald Table -->
-          <div class="order-2 poker-table w-full max-w-[820px] min-h-[240px] sm:min-h-0 sm:h-[385px] rounded-[120px] sm:rounded-[170px] flex flex-col items-center justify-center p-3 sm:p-4">
-
-            <!-- Giai đoạn ván (chữ trên mặt bàn) -->
-            <div id="table-phase" class="mb-1.5 z-10 text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.18em] text-white text-center" style="text-shadow: 0 2px 0 #3a233c, 0 0 6px rgba(58,35,60,0.45);"></div>
+          <div class="poker-table w-full max-w-[820px] h-[340px] sm:h-[385px] rounded-[170px] flex flex-col items-center justify-center p-4">
 
             <!-- Pot Display -->
             <div class="mb-3 px-4 py-1.5 rounded-full bg-[#fffdf7] border-[2.5px] border-[#3a233c] shadow-[0_4px_0_#3a233c] flex items-center gap-2 z-10">
@@ -642,10 +629,12 @@
             </div>
           </div>
 
-          <div class="order-3 flex sm:contents justify-between items-start gap-1.5 pt-9 px-1">
-            <div id="seat-1" class="hidden sm:absolute sm:left-3 sm:bottom-[15%] z-10 w-[44%] min-w-0 sm:max-w-none sm:w-[178px]"></div>
-            <div id="seat-5" class="hidden sm:absolute sm:right-3 sm:bottom-[15%] z-10 w-[44%] min-w-0 sm:max-w-none sm:w-[178px]"></div>
-          </div>
+          <!-- 5 Opponent Seats Positioned Clockwise Around Table -->
+          <div id="seat-1" class="hidden absolute left-1 sm:left-3 bottom-[20%] sm:bottom-[15%] z-10 w-[148px] sm:w-[178px]"></div>
+          <div id="seat-2" class="hidden absolute left-1 sm:left-5 top-1 sm:top-2 z-10 w-[148px] sm:w-[178px]"></div>
+          <div id="seat-3" class="hidden absolute left-1/2 -translate-x-1/2 -top-1 sm:top-0 z-10 w-[154px] sm:w-[184px]"></div>
+          <div id="seat-4" class="hidden absolute right-1 sm:right-5 top-1 sm:top-2 z-10 w-[148px] sm:w-[178px]"></div>
+          <div id="seat-5" class="hidden absolute right-1 sm:right-3 bottom-[20%] sm:bottom-[15%] z-10 w-[148px] sm:w-[178px]"></div>
         </div>
 
         <!-- Local Player Panel & Action Controls -->
@@ -663,8 +652,6 @@
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span id="human-name-label" class="font-extrabold text-[#3a233c] text-sm sm:text-base">BẠN</span>
                     <span id="human-role-badge" class="px-2 py-0.5 rounded-full bg-[#ffe37d] border-2 border-[#3a233c] text-[#3a233c] text-[10px] font-extrabold"></span>
-                    <span id="human-dealer-badge" title="Người chia bài (Dealer)" class="hidden w-5 h-5 rounded-full bg-[#ff5c77] border-2 border-[#3a233c] text-white text-[12px] leading-none font-black items-center justify-center shadow-[0_2px_0_#3a233c]">D</span>
-                    <span id="human-reveal-tag" class="hidden px-2 py-0.5 rounded-full bg-[#ff5c77] border-2 border-[#3a233c] text-white text-[10px] font-extrabold animate-pulse"></span>
                   </div>
                   <div class="text-lg sm:text-xl font-black text-[#d98236]" id="human-points">10,000 đ</div>
                   <div class="text-[11px] font-bold text-[#6b4c6e] flex items-center gap-2">
@@ -675,27 +662,25 @@
               </div>
 
               <!-- Skill Button -->
-              <div class="w-full sm:w-auto flex justify-center [&>button]:text-center">
               <button id="btn-skill" onclick="openSkillAction()" class="btn-chibi px-3.5 py-2.5 rounded-2xl text-left flex flex-col justify-center min-w-[148px]">
                 <div class="text-[10px] uppercase tracking-wider font-extrabold opacity-90" id="skill-btn-sub">Kỹ năng</div>
                 <div class="text-xs sm:text-sm font-extrabold leading-tight" id="skill-btn-name">Sẵn sàng</div>
               </button>
-              </div>
             </div>
 
             <!-- Betting Controls -->
             <div id="betting-controls" class="flex flex-col gap-2 w-full md:w-auto">
-              <div class="flex flex-nowrap items-stretch justify-end gap-1.5 sm:gap-2">
-                <button id="btn-fold" onclick="sendBetAction('fold')" class="btn-chibi btn-coral flex-1 sm:flex-none px-2 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-sm whitespace-nowrap">
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <button id="btn-fold" onclick="sendBetAction('fold')" class="btn-chibi btn-coral px-4 py-2.5 rounded-2xl text-xs sm:text-sm">
                   Bỏ bài
                 </button>
-                <button id="btn-check-call" onclick="sendBetAction('call')" class="btn-chibi btn-mint flex-[1.3] sm:flex-none px-2 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-sm sm:min-w-[112px] whitespace-nowrap">
+                <button id="btn-check-call" onclick="sendBetAction('call')" class="btn-chibi btn-mint px-4 py-2.5 rounded-2xl text-xs sm:text-sm min-w-[112px]">
                   Theo
                 </button>
-                <button id="btn-raise" onclick="sendBetAction('raise')" class="btn-chibi btn-sunny flex-1 sm:flex-none px-2 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-sm sm:min-w-[105px] whitespace-nowrap">
+                <button id="btn-raise" onclick="sendBetAction('raise')" class="btn-chibi btn-sunny px-4 py-2.5 rounded-2xl text-xs sm:text-sm min-w-[105px]">
                   Tố
                 </button>
-                <button id="btn-allin" onclick="sendBetAction('allin')" class="btn-chibi btn-candy flex-1 sm:flex-none px-2 sm:px-4 py-2.5 rounded-2xl text-[11px] sm:text-sm whitespace-nowrap">
+                <button id="btn-allin" onclick="sendBetAction('allin')" class="btn-chibi btn-candy px-4 py-2.5 rounded-2xl text-xs sm:text-sm">
                   Tất tay!
                 </button>
               </div>
@@ -753,10 +738,9 @@
     <div class="chibi-card max-w-md w-full p-5">
       <h3 id="target-modal-title" class="text-xl font-extrabold text-[#3a233c] mb-1">Chọn Mục Tiêu</h3>
       <p id="target-modal-desc" class="text-xs font-bold text-[#6b4c6e] mb-4"></p>
-      <div id="target-list" class="grid grid-cols-1 gap-2.5 mb-4"></div>
-      <div id="target-select-count" class="hidden text-center text-xs font-extrabold text-[#9b5de5] mb-2"></div>
-      <button id="target-confirm-btn" onclick="confirmTrapTargets()" class="hidden btn-chibi btn-mint w-full py-2.5 rounded-2xl text-xs mb-2">
-        Xác nhận đặt bẫy
+      <div id="target-list" class="grid grid-cols-1 gap-2.5 mb-4 max-h-[52vh] overflow-y-auto pr-1"></div>
+      <button id="btn-confirm-trap" onclick="confirmTrapTargets()" disabled class="hidden btn-chibi btn-candy w-full py-2.5 rounded-2xl text-xs mb-2 uppercase tracking-wide">
+        🛡️ Xác nhận đặt bẫy (0/2)
       </button>
       <button onclick="closeTargetModal()" class="btn-chibi btn-cream w-full py-2.5 rounded-2xl text-xs">
         Hủy bỏ
@@ -768,14 +752,14 @@
   <div id="modal-magician" class="hidden fixed inset-0 z-50 bg-[#3a233c]/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="chibi-card max-w-md w-full p-5 text-center">
       <div id="magician-modal-svg" class="w-20 h-20 mx-auto mb-1 chibi-float"></div>
-      <h3 class="text-xl font-extrabold text-[#9b5de5] mb-1">Ảo Thuật Gia: Hoán Đổi!</h3>
-      <p class="text-xs font-bold text-[#6b4c6e] mb-4">Úm ba la! Bạn vừa rút bí mật lá bài mới bên dưới. Bạn BẮT BUỘC phải chọn 1 trong 2 lá tẩy trên tay để thay bằng lá mới nha~</p>
+      <h3 class="text-xl font-extrabold text-[#9b5de5] mb-1">Ảo Thuật Gia: Hoán Đổi Bắt Buộc!</h3>
+      <p class="text-xs font-bold text-[#6b4c6e] mb-4">Úm ba la! Bạn vừa rút bí mật lá bài mới bên dưới. Bắt buộc chọn <strong>1 trong 2 lá tẩy trên tay</strong> để hoán đổi (không thể giữ bài cũ) nha~</p>
       <div class="flex flex-col items-center mb-4">
         <span class="text-[11px] uppercase tracking-wider text-[#269963] font-extrabold mb-1.5">✨ Lá bài mới rút ✨</span>
         <div id="magician-drawn-card"></div>
       </div>
-      <div class="text-[11px] uppercase tracking-wider text-[#3a233c] font-extrabold mb-2">Chọn lá bài trên tay để thay thế:</div>
-      <div id="magician-hand-choices" class="flex items-center justify-center gap-4 mb-4"></div>
+      <div class="text-[11px] uppercase tracking-wider text-[#3a233c] font-extrabold mb-2">Bắt buộc chọn 1 lá bài trên tay để thay thế:</div>
+      <div id="magician-hand-choices" class="flex items-center justify-center gap-4 mb-2"></div>
     </div>
   </div>
 
@@ -801,13 +785,10 @@
     <div class="chibi-card max-w-2xl w-full p-5 my-auto">
       <div class="flex items-center justify-between border-b-2 border-dashed border-[#3a233c]/25 pb-3 mb-4 flex-wrap gap-2">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#f15bb5]">✨ Tổng Kết Bất Ngờ (3 Bước)</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#f15bb5]">✨ Tổng Kết Bất Ngờ (2 Bước)</span>
           <h3 id="res-title" class="text-2xl font-extrabold text-[#3a233c]">Kết Quả Ván 1</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <div id="res-pot-badge" class="px-3.5 py-1 rounded-full bg-[#ffe37d] border-2 border-[#3a233c] text-[#3a233c] text-xs font-black shadow-[0_2px_0_#3a233c]"></div>
-          <button onclick="hideResolutionBoard()" class="btn-chibi btn-cream px-3 py-1 rounded-xl text-[11px]" title="Ẩn bảng để xem bài trên bàn">👁️ Ẩn bảng</button>
-        </div>
+        <div id="res-pot-badge" class="px-3.5 py-1 rounded-full bg-[#ffe37d] border-2 border-[#3a233c] text-[#3a233c] text-xs font-black shadow-[0_2px_0_#3a233c]"></div>
       </div>
 
       <div id="res-steps" class="space-y-3 max-h-[56vh] overflow-y-auto pr-1 mb-5"></div>
@@ -819,12 +800,6 @@
         ⏳ Đang chờ Chủ phòng bắt đầu ván tiếp theo...
       </div>
     </div>
-  </div>
-
-  <!-- Thanh mở lại bảng kết quả khi người chơi đã bấm "Ẩn bảng" -->
-  <div id="res-reopen-bar" class="hidden fixed bottom-3 inset-x-0 z-40 flex items-center justify-center gap-2 px-3 pointer-events-none">
-    <button onclick="showResolutionBoard()" class="pointer-events-auto btn-chibi btn-candy px-4 py-2.5 rounded-2xl text-xs sm:text-sm">📋 Xem lại kết quả</button>
-    <button id="res-reopen-next" onclick="hostStartNextHand()" class="hidden pointer-events-auto btn-chibi btn-sunny px-4 py-2.5 rounded-2xl text-xs sm:text-sm">Sang ván tiếp →</button>
   </div>
 
   <!-- ==================== TOURNAMENT END MODAL ==================== -->
@@ -854,27 +829,14 @@
       </div>
       <div class="space-y-3 text-xs sm:text-sm text-[#3a233c] font-bold max-h-[72vh] overflow-y-auto pr-1">
         <div class="p-3.5 rounded-2xl bg-[#fef6e4] border-2 border-[#3a233c]">
-          <strong class="text-[#ff5c77]">🎪 Thể thức Giải đấu:</strong> 2–6 người chơi (10.000 điểm khởi điểm), đấu tối đa 20 ván Texas Hold'em Poker. Blind tăng gấp đôi mỗi 4 ván (50/100 → 100/200 → 200/400 → 400/800 → 800/1600). Không có cược mù Pre-Deal. Chỉ khi <strong>tất cả sẵn sàng</strong> mới tiến hành bốc thăm bí mật 1 trong 6 nhân vật Chibi. Mỗi lượt đánh có <strong>25 giây</strong>.<br>🃏 <strong>Các giai đoạn:</strong> Chia Bài (Pre-Flop) &gt; Mở Bài (Flop) &gt; Mở Tiếp (Turn) &gt; Mở Lá Cuối (River) &gt; Chốt Cược (Pre-Showdown).
+          <strong class="text-[#ff5c77]">🎪 Thể thức Giải đấu:</strong> 2–6 người chơi (10.000 điểm khởi điểm), đấu tối đa 20 ván Texas Hold'em Poker. Blind tăng gấp đôi mỗi 4 ván (50/100 → 100/200 → 200/400 → 400/800 → 800/1600). Không có cược mù Pre-Deal. Chỉ khi <strong>tất cả sẵn sàng</strong> mới tiến hành bốc thăm bí mật 1 trong 6 nhân vật Chibi (chia làm 3 nhóm, mỗi nhóm 2 vai: <strong>[Nhóm Chỉ Định]</strong>, <strong>[Chỉ Điểm / Phản Đòn]</strong>, <strong>[Nhóm Tự Thân]</strong>). Mỗi lượt đánh có <strong>25 giây</strong>.<br>
+          🃏 <strong>Các giai đoạn:</strong> Chia Bài (Pre-Flop) &gt; Mở Bài (Flop) &gt; Mở Tiếp (Turn) &gt; Mở Lá Cuối (River) &gt; Chốt Cược (Pre-Showdown).<br>
+          ⚡ <strong>Trình tự kỹ năng:</strong> Trong cùng 1 giai đoạn, nếu <strong>Ảo Thuật Gia</strong> dùng chiêu và <strong>Kẻ Phá Rối</strong> dùng chiêu vào Ảo Thuật Gia, kỹ năng của Ảo Thuật Gia luôn xử lý trước rồi mới đến Kẻ Phá Rối.<br>
+          🎭 <strong>Lộ vai 2 tầng:</strong> Người bị bắt bài (hoặc người thuộc nhóm <strong>[Chỉ Điểm / Phản Đòn]</strong> kích hoạt thành công) <strong>lần đầu chỉ lộ Nhóm</strong>, đến <strong>lần thứ 2</strong> (hoặc bị cả Phản Đòn &amp; Chỉ Điểm trúng trong cùng 1 ván) mới <strong>lộ chính xác tên vai</strong>.<br>
+          ⚔️ <strong>Luật Solo 1 vs 1:</strong> Khi trên bàn chỉ còn 2 người chơi sống sót, mức cướp điểm cược của <strong>Chỉ Điểm / Phản Đòn</strong> giảm từ <strong>100% xuống 50%</strong>.
         </div>
         <div id="rules-chibi-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- ==================== POKER HAND RANKING MODAL ==================== -->
-  <div id="modal-ranking" class="hidden fixed inset-0 z-[60] bg-[#3a233c]/75 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto" onclick="if(event.target===this)closeRankingModal()">
-    <div class="chibi-card max-w-xl w-full p-4 sm:p-5 my-auto">
-      <div class="flex items-center justify-between border-b-2 border-dashed border-[#3a233c]/25 pb-3 mb-3">
-        <div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-[#3a233c]">🏆 Xếp Hạng Bài Poker</h3>
-          <p class="text-[11px] font-bold text-[#6b4c6e]">Từ mạnh nhất (#1) đến yếu nhất (#10)</p>
-        </div>
-        <button onclick="closeRankingModal()" class="btn-chibi btn-coral w-9 h-9 rounded-xl text-sm flex items-center justify-center shrink-0">✕</button>
-      </div>
-      <div id="ranking-list" class="space-y-2 max-h-[68vh] overflow-y-auto pr-1"></div>
-      <p class="text-[11px] font-bold text-[#6b4c6e] bg-[#e0fbfc] border-2 border-[#3a233c]/25 rounded-2xl px-3 py-2 mt-3">
-        💡 Chọn 5 lá mạnh nhất trong 7 lá (2 bài tẩy + 5 bài chung). <strong>Lá sáng</strong> tạo nên bộ bài, <strong>lá mờ</strong> chỉ dùng để so khi hòa. Cùng hạng thì so lá cao hơn.
-      </p>
     </div>
   </div>
 
@@ -887,21 +849,21 @@
       </div>
       <div class="space-y-4 max-h-[72vh] overflow-y-auto pr-1">
         <div>
-          <div class="text-xs font-extrabold uppercase tracking-wider text-[#3a233c] mb-2"><span class="inline-flex items-center justify-center w-5 h-5 mr-1 rounded-full bg-[#ffe37d] border-2 border-[#3a233c] text-[11px] font-black align-middle">1</span>Chọn luật (vai) muốn luyện</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#3a233c] mb-2">1️⃣ Chọn luật (vai) muốn luyện</div>
           <div id="practice-role-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           <p class="text-[11px] font-bold text-[#6b4c6e] mt-1.5">Chọn <strong>Ngẫu nhiên</strong> để bốc thăm như ván thật. 5 bot sẽ nhận 5 vai còn lại. Bấm <strong>📘 Hướng dẫn</strong> dưới mỗi vai để xem trước.</p>
         </div>
         <div>
-          <div class="text-xs font-extrabold uppercase tracking-wider text-[#3a233c] mb-2"><span class="inline-flex items-center justify-center w-5 h-5 mr-1 rounded-full bg-[#ffe37d] border-2 border-[#3a233c] text-[11px] font-black align-middle">2</span>Tùy chọn quan sát <span class="normal-case text-[#6b4c6e]">(đổi được cả lúc đang chơi)</span></div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#3a233c] mb-2">2️⃣ Tùy chọn quan sát <span class="normal-case text-[#6b4c6e]">(đổi được cả lúc đang chơi)</span></div>
           <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#fef6e4] border-2 border-[#3a233c] mb-2 cursor-pointer">
             <span class="text-sm font-extrabold text-[#3a233c]">👁️ Hiện vai của bot
               <span class="block text-[11px] font-bold text-[#6b4c6e]">Tắt = vai bot hiện dấu "?" như ván thật</span></span>
-            <input id="prac-opt-roles" type="checkbox" class="w-5 h-5 shrink-0 accent-[#f15bb5]" />
+            <input id="prac-opt-roles" type="checkbox" class="w-5 h-5 shrink-0 accent-[#f15bb5]" checked />
           </label>
           <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#fef6e4] border-2 border-[#3a233c] mb-2 cursor-pointer">
             <span class="text-sm font-extrabold text-[#3a233c]">🃏 Hiện bài tẩy của bot
               <span class="block text-[11px] font-bold text-[#6b4c6e]">Tắt = bài bot úp cho tới lúc ngửa bài</span></span>
-            <input id="prac-opt-cards" type="checkbox" class="w-5 h-5 shrink-0 accent-[#f15bb5]" />
+            <input id="prac-opt-cards" type="checkbox" class="w-5 h-5 shrink-0 accent-[#f15bb5]" checked />
           </label>
           <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#fef6e4] border-2 border-[#3a233c] cursor-pointer">
             <span class="text-sm font-extrabold text-[#3a233c]">📘 Hiện hướng dẫn cho vai của tôi
@@ -1375,6 +1337,7 @@
         icon: '👁️',
         group: 'targeting',
         groupLabel: 'Nhóm Chỉ Định',
+        triggersTrap: true,
         skillName: 'Nhìn Thấu',
         cooldown: 3,
         validPhases: ['FLOP', 'TURN'],
@@ -1388,6 +1351,7 @@
         icon: '🃏',
         group: 'targeting',
         groupLabel: 'Nhóm Chỉ Định',
+        triggersTrap: true,
         skillName: 'Đánh Tráo',
         cooldown: 4,
         validPhases: ['FLOP', 'TURN'],
@@ -1399,29 +1363,31 @@
         id: 'nguoi_chi_diem',
         name: 'Kẻ Chỉ Điểm',
         icon: '🎯',
-        group: 'targeting',
-        groupLabel: 'Nhóm Chỉ Định',
+        group: 'counter',
+        groupLabel: 'Chỉ Điểm / Phản Đòn',
+        triggersTrap: true,
         skillName: 'Chỉ Điểm',
         cooldown: 4,
         missCooldown: 3,
-        missLabel: '3 nếu sai/dính bẫy',
+        missLabel: '3 nếu sai',
         validPhases: ['PRE_SHOWDOWN'],
-        desc: 'Chỉ dùng được khi chưa úp bài và đã đặt cược. Chọn 1 đối thủ nghi ngờ đã dùng chiêu trong ván này. Đúng: cướp 100% điểm cược & lộ vai nạn nhân. Sai hoặc trúng người mang bẫy Phản Đòn: CD giảm còn 3 ván (sai thì phạt 50% điểm cược vào Pot, không lộ vai).',
+        desc: 'Chọn 1 đối thủ nghi ngờ đã dùng chiêu trong ván này. Đúng: cướp 100% điểm cược (50% khi Solo 1v1); lần đầu cả 2 chỉ lộ Nhóm, lần 2 mới lộ Vai. Sai: phạt 50% điểm cược vào Pot, không lộ vai (CD còn 3 ván).',
         timingText: `${phaseLabel('PRE_SHOWDOWN')}, 10s cuối`,
-        badgeBg: '#ffe5ec'
+        badgeBg: '#fef3c7'
       },
       ke_phan_don: {
         id: 'ke_phan_don',
         name: 'Người Phản Đòn',
         icon: '🛡️',
-        group: 'trap',
-        groupLabel: 'Đặt Bẫy',
+        group: 'counter',
+        groupLabel: 'Chỉ Điểm / Phản Đòn',
+        triggersTrap: false,
         skillName: 'Gậy Ông Đập Lưng Ông',
         cooldown: 4,
         missCooldown: 2,
         missLabel: '2 nếu hụt',
         validPhases: ['PREFLOP'],
-        desc: 'Chỉ dùng được khi chưa úp bài và đã đặt cược. Đặt bẫy ẩn lên tối đa 2 người chơi khác nhau (có thể gồm bản thân). Cướp 100% điểm cược của kẻ thuộc Nhóm Chỉ Định nhắm vào bất kỳ người mang bẫy. Bẫy hụt (không ai nhắm): phạt 50% vào Pot, không lộ vai (CD còn 2 ván).',
+        desc: 'Đặt bẫy ẩn lên tối đa 2 người chơi khác nhau (có thể chọn bản thân). Trúng kẻ chỉ định vào mục tiêu mang bẫy: cướp 100% điểm cược (50% khi Solo 1v1); lần đầu lộ Nhóm, lần 2 mới lộ Vai. Hụt: phạt 50% vào Pot, không lộ vai (CD còn 2 ván).',
         timingText: `${phaseLabel('PREFLOP')}`,
         badgeBg: '#fef3c7'
       },
@@ -1430,7 +1396,8 @@
         name: 'Nhà Tiên Tri',
         icon: '🔮',
         group: 'self',
-        groupLabel: 'Tự Thân',
+        groupLabel: 'Nhóm Tự Thân',
+        triggersTrap: false,
         skillName: 'Thấu Thị',
         cooldown: 4,
         validPhases: ['PREFLOP', 'FLOP', 'TURN'],
@@ -1443,11 +1410,12 @@
         name: 'Ảo Thuật Gia',
         icon: '🎩',
         group: 'self',
-        groupLabel: 'Tự Thân',
+        groupLabel: 'Nhóm Tự Thân',
+        triggersTrap: false,
         skillName: 'Hoán Đổi',
         cooldown: 4,
         validPhases: ['PREFLOP', 'FLOP', 'TURN'],
-        desc: 'Rút bí mật 1 lá từ bộ bài chưa chia, xem trước rồi BẮT BUỘC đổi vào 1 trong 2 lá tẩy trên tay (không được giữ nguyên bài cũ). Trong cùng giai đoạn, chiêu của bạn luôn được xử lý trước chiêu Đánh Tráo của Kẻ Phá Rối nhắm vào bạn.',
+        desc: 'Rút bí mật 1 lá từ bộ bài chưa chia, xem trước rồi BẮT BUỘC chọn 1 trong 2 lá bài tẩy trên tay để hoán đổi.',
         timingText: `Trước ${phaseLabel('RIVER')}`,
         badgeBg: '#e0fbfc'
       }
@@ -1545,8 +1513,8 @@
     const practice = {
       active: false,
       role: null,            // null = ngẫu nhiên
-      showRoles: false,
-      showCards: false,
+      showRoles: true,
+      showCards: true,
       tutorial: true,
       tutorialPrompted: false,
       savedUser: null
@@ -1626,7 +1594,7 @@
         <div class="playing-card ${size} ${card.color}">
           <div class="leading-none text-left">${card.label}</div>
           <div class="text-center leading-none ${size === 'sm' ? 'text-base' : size === 'lg' ? 'text-2xl' : 'text-xl'}">${card.suit}</div>
-          <div class="leading-none text-right">${card.label}</div>
+          <div class="leading-none text-right rotate-180">${card.label}</div>
         </div>
       `;
     }
@@ -1751,7 +1719,8 @@
         actedThisRound: false,
         cooldown: 0,
         usedSkillThisHand: false,
-        revealState: 'hidden', // 'hidden' | 'targeting_group' | 'revealed'
+        revealState: 'hidden', // 'hidden' | 'group' | 'revealed'
+        revealHits: 0,
         lastBubble: null, // { id, text, ts }
         secretPeek: null,
         secretProphet: null,
@@ -1793,7 +1762,7 @@
         skillActions: [],
         trapTargetUids: [],
         trapCasterUid: null,
-        pendingDisrupts: [],
+        pendingDisrupt: null,
         resolution: null,
         logs: [{ id: Date.now(), html: `🎪 Phòng <strong>${code}</strong> đã mở cửa chào đón bởi <strong>${escapeHtml(playerName)}</strong>!`, tone: 'sunny' }]
       };
@@ -1958,7 +1927,7 @@
       activeRoomCode = null;
       roomData = null;
       ['screen-lobby', 'screen-role-draw', 'screen-game', 'modal-resolution',
-       'modal-victory', 'modal-magician', 'modal-prophet', 'modal-target', 'modal-ranking',
+       'modal-victory', 'modal-magician', 'modal-prophet', 'modal-target',
        'modal-tutorial', 'modal-practice-setup'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
@@ -2191,9 +2160,9 @@
         if (r.status !== 'PLAYING') return false;
         const p = r.players.find(pl => pl.uid === uid);
         if (!p || !canPlayerCastSkillOnRoom(r, p)) return false;
-        const v = validateSkillTarget(r, p, payload && payload.targetUid, payload && payload.targetUids);
+        const v = validateSkillTarget(r, p, payload || {});
         if (!v.ok) return false; // mục tiêu sai: từ chối, KHÔNG tính là đã dùng chiêu, KHÔNG tốn hồi chiêu
-        executeSkillOnRoom(r, p, v.targetUid, v.targetUids);
+        executeSkillOnRoom(r, p, v.targetUids || v.targetUid);
         return true;
       }
 
@@ -2201,14 +2170,14 @@
         if (r.status !== 'PLAYING') return false;
         const p = r.players.find(pl => pl.uid === uid);
         if (!p || !p.secretMagicianDraw) return false;
-        // Bắt buộc hoán đổi: chỉ nhận swapIndex là 0 hoặc 1, mọi giá trị khác bị từ chối (vẫn giữ lá mới rút để chọn lại)
-        const idx = payload ? payload.swapIndex : undefined;
-        if (idx !== 0 && idx !== 1) return false;
-        if (!p.cards[idx]) return false;
+        const idx = payload.swapIndex;
+        if (idx !== 0 && idx !== 1) return false; // Bắt buộc chọn 1 trong 2 lá tẩy để hoán đổi
         p.cards[idx] = p.secretMagicianDraw;
         p.secretMagicianDraw = null;
-        // Ảo Thuật Gia đã xong -> giải phóng lệnh Đánh Tráo đang chờ (nếu có)
-        resolvePendingDisrupt(r, p.uid);
+        // Ảo Thuật Gia đã hoàn tất Hoán Đổi -> kích hoạt Đánh Tráo của Kẻ Phá Rối nếu đang chờ
+        if (r.pendingDisrupt && r.pendingDisrupt.targetUid === p.uid) {
+          resolvePendingDisrupt(r);
+        }
         return true;
       }
 
@@ -2378,6 +2347,7 @@
           p.eliminated = false;
           p.cooldown = 0;
           p.revealState = 'hidden';
+          p.revealHits = 0;
           p.lastBubble = null;
           p.secretPeek = null;
           p.secretProphet = null;
@@ -2428,11 +2398,10 @@
         r.handNumber = 0;
         r.carryOver = 0;
         r.pot = 0;
-        r.resolution = null;
-        r.skillActions = [];
         r.trapTargetUids = [];
         r.trapCasterUid = null;
-        r.pendingDisrupts = [];
+        r.pendingDisrupt = null;
+        r.resolution = null;
         r.players = r.players.filter(p => !p.left); // người đã rời giữa giải không quay lại phòng chờ
         r.players.forEach(p => {
           p.ready = p.isBot;
@@ -2445,6 +2414,7 @@
           p.cards = [];
           p.cooldown = 0;
           p.revealState = 'hidden';
+          p.revealHits = 0;
           p.lastBubble = null;
           p.secretPeek = null;
           p.secretProphet = null;
@@ -2545,7 +2515,7 @@
       latestActionDocs = [];
       prevIsHost = false;
 
-      ['modal-resolution', 'modal-victory', 'modal-magician', 'modal-prophet', 'modal-target', 'modal-ranking', 'modal-tutorial']
+      ['modal-resolution', 'modal-victory', 'modal-magician', 'modal-prophet', 'modal-target', 'modal-tutorial']
         .forEach(id => document.getElementById(id).classList.add('hidden'));
 
       // Practice không có chat: luôn ở tab Nhật Ký
@@ -2584,7 +2554,7 @@
         skillActions: [],
         trapTargetUids: [],
         trapCasterUid: null,
-        pendingDisrupts: [],
+        pendingDisrupt: null,
         resolution: null,
         logs: [{ id: Date.now(), html: '🧪 <strong>Chế độ chơi thử</strong>: bạn + 5 bot AI. Không giới hạn thời gian lượt đánh!', tone: 'sunny' }]
       };
@@ -2648,34 +2618,34 @@
 
     const TUTORIAL_STEPS = {
       thien_nhan: [
-        { t: 'Nhìn lén bài đối thủ', b: 'Khi nút chiêu sáng lên, bấm <strong>✨ DÙNG CHIÊU</strong> rồi chọn 1 đối thủ. Hệ thống lật <strong>1 lá tẩy NGẪU NHIÊN</strong> của họ — chỉ mình bạn thấy, lá đó sẽ ngửa trên ghế của họ. Bạn không chọn được lá nào. Hồi chiêu <strong>3 ván</strong>.' },
-        { t: 'Cẩn thận Nhóm Chỉ Định', b: 'Bạn thuộc <strong>Nhóm Chỉ Định</strong> (cùng Kẻ Phá Rối và Kẻ Chỉ Điểm). Nếu mục tiêu bạn chọn đang mang <strong>bẫy của Người Phản Đòn</strong>, bạn bị cướp <strong>100% điểm đã cược ván đó</strong> và lộ là [Nhóm Chỉ Định]. Nếu Kẻ Chỉ Điểm đoán trúng bạn đã dùng chiêu, bạn cũng mất cược và lộ vai.' },
+        { t: 'Nhìn lén bài đối thủ', b: 'Khi nút chiêu sáng lên, bấm <strong>✨ DÙNG CHIÊU</strong> rồi chọn 1 đối thủ. Hệ thống lật <strong>1 lá tẩy NGẪU NHIÊN</strong> của họ — chỉ mình bạn thấy, lá đó sẽ ngửa trên ghế của họ. Hồi chiêu <strong>3 ván</strong>.' },
+        { t: 'Cẩn thận Bẫy & Chỉ Điểm', b: 'Bạn thuộc <strong>[Nhóm Chỉ Định]</strong> (cùng Kẻ Phá Rối). Nếu mục tiêu bạn chọn mang <strong>bẫy Phản Đòn</strong> hoặc bạn bị <strong>Chỉ Điểm</strong> trúng: mất <strong>100% điểm cược</strong> (50% khi Solo 1v1). Lần đầu chỉ lộ <strong>[Nhóm Chỉ Định]</strong>, lần 2 (hoặc trùng kép trong 1 ván) mới lộ tên vai.' },
         { t: 'Thử ngay!', b: '1) Đợi tới vòng <strong>Mở Bài (Flop)</strong> hoặc <strong>Mở Tiếp (Turn)</strong>.<br>2) Dùng chiêu lên 1 bot.<br>3) Bật <strong>🃏 Bài bot: HIỆN</strong> trên thanh tím để đối chiếu lá bạn vừa thấy.<br>4) Thử dùng khi đang cân nhắc Tố lớn để thấy thông tin đổi quyết định thế nào.' }
       ],
       ke_pha_roi: [
-        { t: 'Đánh tráo bài', b: 'Ở <strong>Mở Bài (Flop) hoặc Mở Tiếp (Turn)</strong>, chọn 1 đối thủ: <strong>1 lá tẩy ngẫu nhiên</strong> của họ bị tráo bằng 1 lá lấy từ bộ bài chưa chia. Nạn nhân <strong>biết ngay</strong> lá nào đã đổi thành lá nào nhưng <strong>không biết ai làm</strong>. Bạn không biết lá mới tốt hay xấu — đây là canh bạc! Nếu nạn nhân là <strong>Ảo Thuật Gia</strong> thì chiêu Hoán Đổi của họ được xử lý <strong>trước</strong>, rồi mới tới Đánh Tráo của bạn. Hồi chiêu <strong>4 ván</strong>.' },
-        { t: 'Cẩn thận Nhóm Chỉ Định', b: 'Bạn thuộc <strong>Nhóm Chỉ Định</strong>: nếu nạn nhân đang mang <strong>bẫy của Người Phản Đòn</strong>, bạn bị cướp <strong>100% điểm cược</strong> ván đó và lộ [Nhóm Chỉ Định]. Mẹo: nhắm người đang cược lớn (nhiều khả năng có bài mạnh) để phá bài của họ.' },
+        { t: 'Đánh tráo bài', b: 'Ở <strong>Mở Bài (Flop) hoặc Mở Tiếp (Turn)</strong>, chọn 1 đối thủ: <strong>1 lá tẩy ngẫu nhiên</strong> của họ bị tráo bằng 1 lá lấy từ bộ bài chưa chia. Nạn nhân <strong>biết ngay</strong> nhưng không biết ai làm. Nếu mục tiêu là Ảo Thuật Gia dùng chiêu trong cùng giai đoạn, Ảo Thuật Gia luôn đổi trước rồi bạn mới tráo. Hồi chiêu <strong>4 ván</strong>.' },
+        { t: 'Cẩn thận Bẫy & Chỉ Điểm', b: 'Bạn thuộc <strong>[Nhóm Chỉ Định]</strong>: nếu nạn nhân mang bẫy Phản Đòn hoặc bạn bị Chỉ Điểm trúng, bạn mất <strong>100% điểm cược</strong> (50% khi Solo 1v1). Lần đầu bị bắt chỉ lộ <strong>[Nhóm Chỉ Định]</strong>, lần 2 (hoặc trúng kép 1 ván) mới lộ tên vai.' },
         { t: 'Thử ngay!', b: '1) Bật <strong>🃏 Bài bot: HIỆN</strong>.<br>2) Dùng chiêu lên 1 bot ở Mở Bài (Flop) hoặc Mở Tiếp (Turn) rồi xem 1 lá của họ đổi.<br>3) Quan sát cả khi bot khác dùng chiêu lên bạn — bạn sẽ nhận thông báo "Kẻ Phá Rối đã tráo lá…".' }
       ],
       nguoi_chi_diem: [
-        { t: 'Chỉ Điểm đúng lúc', b: 'Chỉ dùng được ở <strong>Chốt Cược (Pre-Showdown)</strong> — cửa sổ chốt chiêu ngay trước khi ngửa bài (nút <strong>🎯 Dùng Chỉ Điểm</strong> nằm trên thanh đếm ngược; chơi thử có 30 giây). <strong>Điều kiện:</strong> bạn phải chưa úp bài và đã đặt cược trong ván. Chọn 1 đối thủ bạn nghi là <strong>đã dùng chiêu trong ván này</strong>. Hồi chiêu <strong>4 ván</strong>.' },
-        { t: 'Đúng hay sai?', b: '<strong>Đúng</strong> → bạn cướp <strong>100% điểm cược</strong> của họ và lộ vai họ.<br><strong>Sai</strong> → bạn bị phạt <strong>50% điểm cược</strong> của chính mình vào Pot, không lộ vai, hồi chiêu giảm còn <strong>3 ván</strong>.<br>Bẫy Phản Đòn: nếu bạn chỉ thẳng người đang mang bẫy, bạn bị cướp cược, chỉ lộ [Nhóm Chỉ Định] (không lộ vai) và hồi chiêu giảm còn <strong>3 ván</strong>.' },
-        { t: 'Thử ngay!', b: 'Chơi tới <strong>Chốt Cược (Pre-Showdown)</strong>. Bật <strong>👁️ Vai bot: HIỆN</strong>: bot nào có dấu <strong>✨</strong> là đã dùng chiêu ván này — đó chính là điều kiện để Chỉ Điểm trúng. Ván này chọn bot có ✨ (đúng), ván sau thử chọn bot không có ✨ (sai) để thấy khác biệt ở bảng Kết Quả. Khi tắt hiện vai, bạn phải đoán bằng nhật ký và thông báo.' }
+        { t: 'Chỉ Điểm đúng lúc', b: 'Chỉ dùng được ở <strong>Chốt Cược (Pre-Showdown)</strong> (nút <strong>🎯 Dùng Chỉ Điểm</strong> trên thanh đếm ngược; chơi thử có 30 giây). Chọn 1 đối thủ bạn nghi <strong>đã dùng chiêu trong ván này</strong>. Hồi chiêu <strong>4 ván</strong>.' },
+        { t: 'Đúng, Sai & Lộ 2 tầng', b: 'Bạn thuộc nhóm <strong>[Chỉ Điểm / Phản Đòn]</strong>.<br><strong>Đúng</strong> → cướp <strong>100% điểm cược</strong> (50% khi Solo 1v1). Đúng lần đầu chỉ lộ nhóm <strong>[Chỉ Điểm / Phản Đòn]</strong>, đúng lần 2 mới lộ tên vai (nạn nhân cũng lộ nhóm lần 1, lộ vai lần 2).<br><strong>Sai</strong> → phạt <strong>50% điểm cược</strong> vào Pot, không lộ vai, hồi chiêu còn <strong>3 ván</strong>.' },
+        { t: 'Thử ngay!', b: 'Chơi tới <strong>Chốt Cược (Pre-Showdown)</strong>. Bật <strong>👁️ Vai bot: HIỆN</strong>: bot nào có dấu <strong>✨</strong> là đã dùng chiêu ván này. Ván này chọn bot có ✨ (đúng), ván sau thử chọn bot không có ✨ (sai) để xem bảng Tổng Kết mới.' }
       ],
       ke_phan_don: [
-        { t: 'Đặt bẫy ở Chia Bài (Pre-Flop)', b: 'Chỉ dùng được ở <strong>Chia Bài (Pre-Flop)</strong> (đầu ván), sau khi bạn <strong>đã đặt cược</strong> (blind hoặc Theo/Tố) và chưa úp bài. Chọn <strong>tối đa 2 người chơi khác nhau</strong> (có thể gồm cả <strong>bản thân</strong>) làm người "mang bẫy", rồi bấm <strong>Xác nhận đặt bẫy</strong>. Bẫy ẩn hoàn toàn cho tới khi kết thúc ván. Hồi chiêu <strong>4 ván</strong>.' },
-        { t: 'Bẫy trúng hay hụt?', b: '<strong>Trúng</strong>: có người thuộc <strong>Nhóm Chỉ Định</strong> (Thiên Nhãn, Phá Rối, Chỉ Điểm) nhắm vào <strong>bất kỳ người mang bẫy</strong> → bạn cướp <strong>100% điểm cược</strong> của từng kẻ tấn công (mỗi kẻ bị cướp 1 lần); bạn lộ vai, họ lộ [Nhóm Chỉ Định] (kể cả Chỉ Điểm: chỉ lộ nhóm, không lộ vai).<br><strong>Hụt</strong>: không ai nhắm vào người mang bẫy nào → bạn bị phạt <strong>50% điểm cược</strong> vào Pot, không lộ vai, hồi chiêu còn <strong>2 ván</strong>.' },
-        { t: 'Thử ngay!', b: '1) Ở Chia Bài (Pre-Flop), thử đặt bẫy lên <strong>chính mình + 1 bot cược nhiều</strong>, ván sau thử 2 bot khác nhau.<br>2) Bật <strong>👁️ Vai bot: HIỆN</strong> để biết bot nào thuộc Nhóm Chỉ Định và đoán họ nhắm ai.<br>3) Xem <strong>Bước 1</strong> trong bảng Kết Quả để biết bẫy trúng hay hụt.' }
+        { t: 'Đặt bẫy 2 mục tiêu ở Chia Bài', b: 'Chỉ dùng được ở <strong>Chia Bài (Pre-Flop)</strong>. Chọn tối đa <strong>2 người chơi khác nhau</strong> (có thể bao gồm bản thân) để đặt bẫy ẩn. Hồi chiêu <strong>4 ván</strong>.' },
+        { t: 'Bẫy trúng, hụt & Lộ 2 tầng', b: 'Bạn thuộc nhóm <strong>[Chỉ Điểm / Phản Đòn]</strong>.<br><strong>Trúng</strong>: có kẻ chỉ định (Thiên Nhãn, Phá Rối, Chỉ Điểm) nhắm vào 1 trong 2 người mang bẫy → cướp <strong>100% điểm cược</strong> (50% khi Solo 1v1). Lần đầu chỉ lộ nhóm <strong>[Chỉ Điểm / Phản Đòn]</strong>, lần 2 mới lộ tên vai.<br><strong>Hụt</strong>: phạt <strong>50% điểm cược</strong> vào Pot, không lộ vai, hồi chiêu còn <strong>2 ván</strong>.' },
+        { t: 'Thử ngay!', b: '1) Ở Chia Bài (Pre-Flop), thử đặt bẫy lên <strong>chính mình + 1 bot nhiều điểm</strong>.<br>2) Bật <strong>👁️ Vai bot: HIỆN</strong> để quan sát ai nhắm trúng bẫy.<br>3) Xem <strong>Bước 1</strong> trong bảng Tổng Kết để thấy thông báo gộp [Chỉ Điểm / Phản Đòn].' }
       ],
       nha_tien_tri: [
-        { t: 'Thấu thị lá bài chung', b: 'Bấm chiêu là dùng ngay, <strong>không cần chọn mục tiêu</strong>. Dùng ở Chia Bài (Pre-Flop) → thấy <strong>lá đầu của Mở Bài (Flop)</strong> sắp lật; ở Mở Bài (Flop) → thấy lá <strong>Mở Tiếp (Turn)</strong>; ở Mở Tiếp (Turn) → thấy lá <strong>Mở Lá Cuối (River)</strong>. Lá được ghim trên bàn để bạn nhìn lại. Hồi chiêu <strong>4 ván</strong>.' },
-        { t: 'An toàn & chính xác', b: 'Vai <strong>Tự Thân</strong>: không nhắm ai nên <strong>không dính bẫy Phản Đòn</strong>. Lá bài chung đã được chia sẵn từ đầu ván nên kết quả bạn thấy <strong>luôn đúng 100%</strong>. Rủi ro duy nhất: Kẻ Chỉ Điểm đoán trúng bạn đã dùng chiêu thì bạn mất cược ván đó.' },
+        { t: 'Thấu thị lá bài chung', b: 'Bấm chiêu là dùng ngay, <strong>không cần chọn mục tiêu</strong>. Dùng ở Chia Bài (Pre-Flop) → thấy <strong>lá đầu của Mở Bài (Flop)</strong>; ở Mở Bài (Flop) → thấy lá <strong>Mở Tiếp (Turn)</strong>; ở Mở Tiếp (Turn) → thấy lá <strong>Mở Lá Cuối (River)</strong>. Hồi chiêu <strong>4 ván</strong>.' },
+        { t: 'An toàn & Lộ 2 tầng', b: 'Bạn thuộc <strong>[Nhóm Tự Thân]</strong>: không nhắm ai nên <strong>không dính bẫy Phản Đòn</strong>. Nếu bị Kẻ Chỉ Điểm bắt trúng, bạn mất cược ván đó (lần đầu chỉ lộ <strong>[Nhóm Tự Thân]</strong>, lần 2 mới lộ tên vai).' },
         { t: 'Thử ngay!', b: '1) Dùng ở <strong>Mở Tiếp (Turn)</strong> để biết lá Mở Lá Cuối (River) trước khi quyết định Theo / Tố / Tất tay.<br>2) Khi bàn lật, đối chiếu với lá bạn đã thấy.<br>3) Ván sau thử dùng ở Chia Bài (Pre-Flop) để thấy mức thông tin khác nhau.' }
       ],
       ao_thuat_gia: [
-        { t: 'Rút bài bí mật', b: 'Bấm chiêu (<strong>Chia Bài (Pre-Flop), Mở Bài (Flop) hoặc Mở Tiếp (Turn)</strong>): bạn rút bí mật <strong>1 lá từ bộ bài chưa chia</strong>. Một cửa sổ hiện lá mới cùng 2 lá tẩy của bạn: bạn <strong>BẮT BUỘC đổi</strong> 1 trong 2 lá tẩy lấy lá mới (không còn lựa chọn giữ nguyên bài cũ). Hồi chiêu <strong>4 ván</strong>.' },
-        { t: 'Chọn lá để đổi & thứ tự chiêu', b: 'Vai <strong>Tự Thân</strong>: không nhắm ai nên <strong>không dính bẫy Phản Đòn</strong>; chỉ bị mất cược nếu Kẻ Chỉ Điểm đoán trúng bạn đã dùng chiêu. Mẹo: nhìn lá mới rồi bỏ lá tẩy yếu hơn / ít ăn nhập với bài chung nhất.<br><strong>Thứ tự:</strong> nếu Kẻ Phá Rối cũng nhắm bạn trong cùng giai đoạn, chiêu <strong>Hoán Đổi của bạn xử lý trước</strong>, rồi mới tới Đánh Tráo.' },
-        { t: 'Thử ngay!', b: '1) Dùng chiêu ở <strong>Chia Bài (Pre-Flop)</strong> khi bài tẩy yếu (2 lá lẻ khác chất).<br>2) Thử đổi vào lá thứ nhất, ván sau thử lá thứ hai để thấy khác biệt.<br>3) Xem bài ngửa ở Kết Quả để biết quyết định có đáng không.' }
+        { t: 'Hoán đổi bắt buộc', b: 'Bấm chiêu (<strong>Pre-Flop, Flop hoặc Turn</strong>): rút bí mật <strong>1 lá từ bộ bài chưa chia</strong>, xem trước rồi <strong>BẮT BUỘC chọn 1 trong 2 lá tẩy trên tay để đổi</strong> (không thể giữ bài cũ). Hồi chiêu <strong>4 ván</strong>.' },
+        { t: 'Canh bạc lật kèo', b: 'Thuộc <strong>[Nhóm Tự Thân]</strong> (miễn nhiễm bẫy Phản Đòn, bị Chỉ Điểm bắt lần 1 chỉ lộ nhóm). Vì <strong>bắt buộc phải đổi</strong> (~30% nguy cơ bài yếu đi nếu tay bài đang mạnh), hãy giữ chiêu cho lúc bài xấu để lật kèo!' },
+        { t: 'Thử ngay!', b: '1) Dùng chiêu ở <strong>Chia Bài (Pre-Flop)</strong> khi bài tẩy yếu (2 lá lẻ thấp khác chất).<br>2) Nhìn lá mới rút rồi chọn 1 lá trên tay để thay thế.<br>3) Nếu bị Kẻ Phá Rối nhắm trong cùng giai đoạn, bạn luôn được đổi xong trước rồi mới bị tráo.' }
       ]
     };
 
@@ -2800,7 +2770,7 @@
       r.skillActions = [];
       r.trapTargetUids = [];
       r.trapCasterUid = null;
-      r.pendingDisrupts = [];
+      r.pendingDisrupt = null;
       r.resolution = null;
 
       const n = r.players.length;
@@ -2957,7 +2927,8 @@
     }
 
     function advancePhaseOnRoom(r) {
-      finalizeMagiciansAndDisrupts(r);
+      autoResolvePendingMagician(r);
+      resolvePendingDisrupt(r);
       r.players.forEach(p => {
         p.roundBet = 0;
         p.actedThisRound = false;
@@ -3020,34 +2991,36 @@
       if (p.usedSkillThisHand || p.cooldown > 0) return false;
       const role = ROLES[p.roleId];
       if (!role) return false;
-      // Kẻ Chỉ Điểm và Người Phản Đòn chỉ dùng được khi còn trong ván (chưa úp bài) và đã đặt cược
-      if ((p.roleId === 'nguoi_chi_diem' || p.roleId === 'ke_phan_don') && (p.folded || !(p.handBet > 0))) return false;
       return role.validPhases.includes(r.phase);
     }
 
     // Kiểm tra mục tiêu chiêu phía host (client có thể bị sửa nên không được tin)
-    function validateSkillTarget(r, caster, targetUid, targetUids) {
-      // Vai Tự Thân (Tiên Tri, Ảo Thuật Gia) không có mục tiêu: bỏ qua mọi targetUid client gửi lên
+    function validateSkillTarget(r, caster, payload) {
+      // Vai Tự Thân (Tiên Tri, Ảo Thuật Gia) không có mục tiêu: bỏ qua mọi target gửi lên
       if (caster.roleId === 'nha_tien_tri' || caster.roleId === 'ao_thuat_gia') {
         return { ok: true, targetUid: null };
       }
-      // Người Phản Đòn: đặt bẫy lên 1-2 người khác nhau còn sống trên bàn (có thể gồm bản thân)
+
+      // Người Phản Đòn: chọn từ 1 đến 2 người chơi khác nhau còn sống (có thể gồm bản thân)
       if (caster.roleId === 'ke_phan_don') {
-        if (!Array.isArray(targetUids)) return { ok: false };
-        const uniq = [...new Set(targetUids)];
-        if (uniq.length < 1 || uniq.length > 2) return { ok: false };
-        for (const uid of uniq) {
-          if (typeof uid !== 'string' || !uid) return { ok: false };
-          const t = r.players.find(pl => pl.uid === uid);
-          if (!t || t.eliminated || t.left) return { ok: false };
-        }
-        return { ok: true, targetUid: null, targetUids: uniq };
+        let rawList = [];
+        if (Array.isArray(payload.targetUids)) rawList = payload.targetUids;
+        else if (typeof payload.targetUid === 'string' && payload.targetUid) rawList = [payload.targetUid];
+        const unique = [...new Set(rawList.filter(u => typeof u === 'string' && u))];
+        const valid = unique.filter(u => {
+          const t = r.players.find(p => p.uid === u);
+          return t && !t.eliminated && !t.left;
+        });
+        if (valid.length < 1 || valid.length > 2) return { ok: false };
+        return { ok: true, targetUids: valid, targetUid: valid[0] };
       }
+
+      const targetUid = payload && payload.targetUid;
       if (typeof targetUid !== 'string' || !targetUid) return { ok: false };
       const target = r.players.find(p => p.uid === targetUid);
       if (!target || target.eliminated || target.left) return { ok: false };
 
-      // Các vai Chỉ Định phải nhắm người khác
+      // Các vai chọn đối thủ khác phải nhắm người khác bản thân
       if (target.uid === caster.uid) return { ok: false };
 
       // Thiên Nhãn / Kẻ Phá Rối cần mục tiêu đang có bài; Kẻ Phá Rối cần bộ bài còn lá để đổi
@@ -3058,92 +3031,77 @@
       return { ok: true, targetUid: target.uid };
     }
 
-    // Áp dụng đòn Đánh Tráo lên 1 người chơi: tráo ngẫu nhiên 1 lá tẩy với 1 lá từ bộ bài chưa chia
-    function applyDisruptToPlayer(r, target) {
-      if (!target || !target.cards || target.cards.length === 0 || !r.deck || r.deck.length === 0) return;
-      const idx = Math.floor(Math.random() * target.cards.length);
-      const oldCard = target.cards[idx];
-      const newCard = r.deck.pop();
-      target.cards[idx] = newCard;
-      target.secretDisrupted = {
-        id: Date.now() + Math.random(),
-        handNumber: r.handNumber,
-        oldCard,
-        newCard
+    // Chọn chỉ số lá bài tốt nhất để Ảo Thuật Gia bắt buộc hoán đổi (dùng cho Bot & auto-chốt hết vòng)
+    function pickBestMandatorySwapIndex(cards, drawn, community) {
+      if (!cards || cards.length < 2) return 0;
+      if (community && community.length >= 3) {
+        const s0 = evaluateBestHand([drawn, cards[1], ...community]).score;
+        const s1 = evaluateBestHand([cards[0], drawn, ...community]).score;
+        return s0 >= s1 ? 0 : 1;
+      }
+      const pfScore = (c1, c2) => {
+        let s = c1.rank + c2.rank;
+        if (c1.rank === c2.rank) s += 20;
+        if (c1.suit === c2.suit) s += 4;
+        if (Math.abs(c1.rank - c2.rank) === 1) s += 2;
+        return s;
       };
+      return pfScore(drawn, cards[1]) >= pfScore(cards[0], drawn) ? 0 : 1;
     }
 
-    // Đánh Tráo nhắm Ảo Thuật Gia phải xử lý SAU chiêu Hoán Đổi của Ảo Thuật Gia (cùng giai đoạn)
-    function shouldDeferDisrupt(r, target) {
-      if (!target || target.roleId !== 'ao_thuat_gia') return false;
-      if (target.secretMagicianDraw) return true; // đang chờ chọn lá để đổi
-      return canPlayerCastSkillOnRoom(r, target); // chưa dùng chiêu, còn có thể dùng ở giai đoạn này
-    }
-
-    // Giải phóng các lệnh Đánh Tráo đang chờ Ảo Thuật Gia (gọi sau khi Hoán Đổi xong)
-    function resolvePendingDisrupt(r, magicianUid) {
-      if (!Array.isArray(r.pendingDisrupts) || r.pendingDisrupts.length === 0) return;
-      const mine = r.pendingDisrupts.filter(d => d.targetUid === magicianUid);
-      if (mine.length === 0) return;
-      r.pendingDisrupts = r.pendingDisrupts.filter(d => d.targetUid !== magicianUid);
-      const target = r.players.find(pl => pl.uid === magicianUid);
-      mine.forEach(() => applyDisruptToPlayer(r, target));
-    }
-
-    // Chọn lá tẩy để thay bằng lá mới rút: lá có hạng thấp hơn (hòa -> lá đầu)
-    function forcedMagicianSwapIndex(p) {
-      return p.cards[0].rank <= p.cards[1].rank ? 0 : 1;
-    }
-
-    // Bot Ảo Thuật Gia: bắt buộc đổi, chọn lá đổi sao cho bài tốt nhất có thể
-    function botMagicianSwapIndex(r, bot, drawn) {
-      const options = [0, 1].map(i => {
-        const hand = bot.cards.map((c, k) => (k === i ? drawn : c));
-        let score;
-        if (r.community.length >= 3) {
-          score = evaluateBestHand([...hand, ...r.community]).score;
-        } else {
-          const [a, b] = hand;
-          score = (a.rank === b.rank ? 30 : 0) + (a.suit === b.suit ? 4 : 0) +
-            (Math.abs(a.rank - b.rank) === 1 ? 2 : 0) + a.rank + b.rank;
-        }
-        return { i, score };
-      });
-      if (options[0].score === options[1].score) return forcedMagicianSwapIndex(bot);
-      return options[0].score > options[1].score ? 0 : 1;
-    }
-
-    // Hết giai đoạn / kết ván sớm: ép Ảo Thuật Gia chưa chọn phải đổi, rồi áp mọi lệnh Đánh Tráo còn chờ
-    function finalizeMagiciansAndDisrupts(r) {
+    // Nếu Ảo Thuật Gia đã bấm rút bài nhưng chưa kịp chọn trước khi qua vòng/kết ván -> tự chốt bắt buộc đổi
+    function autoResolvePendingMagician(r) {
       r.players.forEach(p => {
         if (p.secretMagicianDraw && p.cards && p.cards.length >= 2) {
-          p.cards[forcedMagicianSwapIndex(p)] = p.secretMagicianDraw;
+          const bestIdx = pickBestMandatorySwapIndex(p.cards, p.secretMagicianDraw, r.community);
+          p.cards[bestIdx] = p.secretMagicianDraw;
+          p.secretMagicianDraw = null;
         }
-        p.secretMagicianDraw = null;
       });
-      const pend = Array.isArray(r.pendingDisrupts) ? r.pendingDisrupts : [];
-      r.pendingDisrupts = [];
-      pend.forEach(d => applyDisruptToPlayer(r, r.players.find(pl => pl.uid === d.targetUid)));
     }
 
-    function executeSkillOnRoom(r, caster, targetUid, targetUids) {
+    function applyDisruptEffect(r, targetUid) {
+      const target = r.players.find(p => p.uid === targetUid);
+      if (target && target.cards.length > 0 && r.deck.length > 0) {
+        const idx = Math.floor(Math.random() * target.cards.length);
+        const oldCard = target.cards[idx];
+        const newCard = r.deck.pop();
+        target.cards[idx] = newCard;
+        target.secretDisrupted = {
+          id: Date.now() + Math.random(),
+          handNumber: r.handNumber,
+          oldCard,
+          newCard
+        };
+      }
+    }
+
+    function resolvePendingDisrupt(r) {
+      if (!r.pendingDisrupt) return;
+      const pending = r.pendingDisrupt;
+      r.pendingDisrupt = null;
+      applyDisruptEffect(r, pending.targetUid);
+    }
+
+    function executeSkillOnRoom(r, caster, targetParam) {
       const role = ROLES[caster.roleId];
       caster.usedSkillThisHand = true;
       caster.cooldown = role.cooldown;
-      if (!Array.isArray(r.pendingDisrupts)) r.pendingDisrupts = [];
 
-      const action = {
+      const targetUids = Array.isArray(targetParam) ? targetParam : (targetParam ? [targetParam] : []);
+      const targetUid = targetUids[0] || null;
+
+      r.skillActions.push({
         casterUid: caster.uid,
         roleId: caster.roleId,
-        targetUid: targetUid || null,
+        targetUid,
+        targetUids,
         phase: r.phase
-      };
-      if (caster.roleId === 'ke_phan_don') action.targetUids = targetUids || [];
-      r.skillActions.push(action);
+      });
 
       if (caster.roleId === 'ke_phan_don') {
         r.trapCasterUid = caster.uid;
-        r.trapTargetUids = (targetUids && targetUids.length > 0) ? [...targetUids] : [caster.uid];
+        r.trapTargetUids = targetUids.length > 0 ? targetUids.slice(0, 2) : [caster.uid];
       } else if (caster.roleId === 'thien_nhan') {
         const target = r.players.find(p => p.uid === targetUid);
         if (target && target.cards.length > 0) {
@@ -3158,11 +3116,18 @@
       } else if (caster.roleId === 'ke_pha_roi') {
         const target = r.players.find(p => p.uid === targetUid);
         if (target && target.cards.length > 0 && r.deck.length > 0) {
-          if (shouldDeferDisrupt(r, target)) {
-            // Mục tiêu là Ảo Thuật Gia: chiêu Hoán Đổi của họ chạy trước, Đánh Tráo xếp hàng chờ
-            r.pendingDisrupts.push({ casterUid: caster.uid, targetUid: target.uid, phase: r.phase });
+          // Trình tự kỹ năng: nếu mục tiêu là Ảo Thuật Gia đang chọn bài hoặc vẫn có thể dùng chiêu trong giai đoạn này
+          // -> chờ Ảo Thuật Gia dùng chiêu trước (hoặc hết giai đoạn) rồi mới Đánh Tráo
+          const magicianCanStillAct = target.roleId === 'ao_thuat_gia' &&
+            (Boolean(target.secretMagicianDraw) || canPlayerCastSkillOnRoom(r, target));
+          if (magicianCanStillAct) {
+            r.pendingDisrupt = {
+              casterUid: caster.uid,
+              targetUid: target.uid,
+              phase: r.phase
+            };
           } else {
-            applyDisruptToPlayer(r, target);
+            applyDisruptEffect(r, target.uid);
           }
         }
       } else if (caster.roleId === 'nha_tien_tri') {
@@ -3189,15 +3154,15 @@
         if (r.deck.length > 0) {
           const drawn = r.deck.pop();
           if (caster.isBot) {
-            // Bot cũng BẮT BUỘC đổi lá mới rút vào 1 trong 2 lá tẩy
-            caster.cards[botMagicianSwapIndex(r, caster, drawn)] = drawn;
-            resolvePendingDisrupt(r, caster.uid);
+            // Bot Ảo Thuật Gia cũng BẮT BUỘC đổi lá mới rút vào 1 trong 2 lá trên tay
+            const swapIdx = pickBestMandatorySwapIndex(caster.cards, drawn, r.community);
+            caster.cards[swapIdx] = drawn;
+            if (r.pendingDisrupt && r.pendingDisrupt.targetUid === caster.uid) {
+              resolvePendingDisrupt(r);
+            }
           } else {
-            caster.secretMagicianDraw = drawn; // Đánh Tráo (nếu có) chờ tới khi người chơi chọn lá
+            caster.secretMagicianDraw = drawn;
           }
-        } else {
-          // Hết bài để rút: Hoán Đổi coi như xong, giải phóng Đánh Tráo đang chờ
-          resolvePendingDisrupt(r, caster.uid);
         }
       }
     }
@@ -3215,36 +3180,31 @@
     }
 
     function runBotTurnOnRoom(r, bot) {
-      runBotTurnCore(r, bot);
-      // Người Phản Đòn phải đặt cược xong mới dùng được chiêu -> thử đặt bẫy sau khi bot đã cược
-      if (bot.roleId === 'ke_phan_don' && canPlayerCastSkillOnRoom(r, bot) && Math.random() < 0.5) botCastTrap(r, bot);
-    }
+      if (canPlayerCastSkillOnRoom(r, bot)) {
+        const botStrength = estimateBotStrength(r, bot);
+        // Bot Ảo Thuật Gia chỉ mạo hiểm đổi bắt buộc khi bài yếu/trung bình
+        const castProb = bot.roleId === 'ao_thuat_gia'
+          ? (botStrength < 0.44 ? 0.65 : botStrength < 0.56 ? 0.22 : 0.03)
+          : 0.38;
 
-    function botCastTrap(r, bot) {
-      // Đặt bẫy tối đa 2 người khác nhau: ưu tiên bản thân + người nhiều điểm nhất, hoặc ngẫu nhiên
-      const candidates = r.players.filter(p => !p.eliminated && !p.folded && !p.left);
-      let picks = [];
-      if (Math.random() < 0.5) {
-        const richest = candidates.filter(p => p.uid !== bot.uid).sort((a, b) => b.points - a.points)[0];
-        picks = richest ? [bot, richest] : [bot];
-      } else {
-        const shuffled = [...candidates].sort(() => Math.random() - 0.5);
-        picks = shuffled.slice(0, Math.min(2, shuffled.length));
-      }
-      const uids = [...new Set(picks.map(p => p.uid))];
-      executeSkillOnRoom(r, bot, null, uids.length > 0 ? uids : [bot.uid]);
-    }
-
-    function runBotTurnCore(r, bot) {
-      if (canPlayerCastSkillOnRoom(r, bot) && Math.random() < 0.38) {
-        const others = r.players.filter(p => !p.eliminated && !p.folded && p.uid !== bot.uid);
-        if (bot.roleId === 'ke_phan_don') {
-          botCastTrap(r, bot);
-        } else if ((bot.roleId === 'thien_nhan' || bot.roleId === 'ke_pha_roi') && others.length > 0) {
-          const target = others[Math.floor(Math.random() * others.length)];
-          executeSkillOnRoom(r, bot, target.uid);
-        } else if (bot.roleId === 'nha_tien_tri' || bot.roleId === 'ao_thuat_gia') {
-          executeSkillOnRoom(r, bot, null);
+        if (Math.random() < castProb) {
+          const others = r.players.filter(p => !p.eliminated && !p.folded && p.uid !== bot.uid);
+          if (bot.roleId === 'ke_phan_don') {
+            const candidates = r.players.filter(p => !p.eliminated && !p.folded);
+            const shuffledCands = shuffle(candidates);
+            const chosen = [];
+            if (Math.random() < 0.5) chosen.push(bot.uid);
+            for (const c of shuffledCands) {
+              if (!chosen.includes(c.uid)) chosen.push(c.uid);
+              if (chosen.length >= Math.min(2, candidates.length)) break;
+            }
+            if (chosen.length > 0) executeSkillOnRoom(r, bot, chosen);
+          } else if ((bot.roleId === 'thien_nhan' || bot.roleId === 'ke_pha_roi') && others.length > 0) {
+            const target = others[Math.floor(Math.random() * others.length)];
+            executeSkillOnRoom(r, bot, target.uid);
+          } else if (bot.roleId === 'nha_tien_tri' || bot.roleId === 'ao_thuat_gia') {
+            executeSkillOnRoom(r, bot, null);
+          }
         }
       }
 
@@ -3301,62 +3261,105 @@
       return layers;
     }
 
-    function runResolutionOnRoom(r) {
-      finalizeMagiciansAndDisrupts(r);
-      r.phase = 'RESOLUTION';
-      const step1Logs = [];
-      const step2Logs = [];
-      const step3Logs = [];
+    // Lộ vai 2 tầng: lần 1 lộ Nhóm, lần 2 (hoặc trùng kép trong 1 ván) lộ thẳng Role
+    function advanceReveal(player, times = 1) {
+      if (!player) return 'hidden';
+      player.revealHits = (player.revealHits || 0) + times;
+      if (player.revealHits >= 2) {
+        player.revealState = 'revealed';
+      } else if (player.revealHits === 1 && player.revealState !== 'revealed') {
+        player.revealState = 'group';
+      }
+      return player.revealState;
+    }
 
-      const stolenFromUids = new Set();
+    function getPublicRevealTagHtml(p) {
+      const role = ROLES[p.roleId];
+      if (!role) return '';
+      if (p.revealState === 'revealed') {
+        return `<span class="text-[#ff5c77] font-extrabold">(${role.icon} ${role.name})</span>`;
+      }
+      if (p.revealState === 'group' || p.revealState === 'targeting_group') {
+        const colorCls = role.group === 'counter'
+          ? 'text-[#b45309]'
+          : role.group === 'self'
+            ? 'text-[#0e7490]'
+            : 'text-[#ef233c]';
+        return `<span class="${colorCls} font-extrabold">[${role.groupLabel}]</span>`;
+      }
+      return '';
+    }
+
+    function runResolutionOnRoom(r) {
+      autoResolvePendingMagician(r);
+      resolvePendingDisrupt(r);
+      r.phase = 'RESOLUTION';
+
+      const aliveCount = r.players.filter(p => !p.eliminated).length;
+      const isSolo1v1 = aliveCount <= 2;
+      const stealRate = isSolo1v1 ? 0.5 : 1.0;
+
+      const stolenByUid = new Map();
+      const hitInStep1Uids = new Set();
+      const skillEvents = [];
+      const pokerLogs = [];
+
       let remainingPot = r.pot;
       let snitchCaughtByTrap = false;
       let winnerUids = [];
 
-      // ---------- STEP 1: XỬ LÝ BẪY PHẢN ĐÒN ----------
-      const counterPlayer = r.trapCasterUid ? r.players.find(p => p.uid === r.trapCasterUid) : null;
-      if (counterPlayer) {
-        const trappedUids = Array.isArray(r.trapTargetUids) ? r.trapTargetUids : [];
+      // ---------- NỘI BỘ BƯỚC 1: XỬ LÝ BẪY PHẢN ĐÒN (XỬ LÝ TRƯỚC) ----------
+      if (r.trapCasterUid) {
+        const counterPlayer = r.players.find(p => p.uid === r.trapCasterUid);
+        const trappedSet = new Set(Array.isArray(r.trapTargetUids) ? r.trapTargetUids : []);
 
-        // Bẫy kích hoạt nếu có hành động Nhóm Chỉ Định nhắm vào BẤT KỲ người mang bẫy (khác người đặt bẫy)
         const attackers = r.skillActions.filter(a => {
           const role = ROLES[a.roleId];
-          return role && role.group === 'targeting' && a.targetUid && trappedUids.includes(a.targetUid) && a.casterUid !== counterPlayer.uid;
+          return role && role.triggersTrap && trappedSet.has(a.targetUid) && a.casterUid !== counterPlayer.uid;
         });
 
-        if (attackers.length > 0) {
-          counterPlayer.revealState = 'revealed';
+        if (counterPlayer && attackers.length > 0) {
+          // Người Phản Đòn đúng 1 lần -> lộ nhóm [Chỉ Điểm / Phản Đòn], đúng lần 2 -> lộ vai
+          advanceReveal(counterPlayer, 1);
+
           attackers.forEach(att => {
             const attackerPlayer = r.players.find(p => p.uid === att.casterUid);
             if (!attackerPlayer) return;
+            hitInStep1Uids.add(attackerPlayer.uid);
             if (att.roleId === 'nguoi_chi_diem') {
               snitchCaughtByTrap = true;
-              // Chỉ lộ [Nhóm Chỉ Định], không lộ đích danh vai Kẻ Chỉ Điểm
-              if (attackerPlayer.revealState === 'hidden') attackerPlayer.revealState = 'targeting_group';
-              // Chỉ Điểm trúng người mang bẫy: hồi chiêu giảm còn 3 ván (như khi chỉ sai)
-              attackerPlayer.cooldown = ROLES.nguoi_chi_diem.missCooldown;
-              attackerPlayer.secretNotice = {
-                id: Date.now() + Math.random(),
-                text: `🎯 Bạn chỉ điểm trúng người mang bẫy Phản Đòn! Hồi chiêu giảm còn ${ROLES.nguoi_chi_diem.missCooldown} ván nha~`,
-                tone: 'sunny',
-                sound: 'boing'
-              };
-            } else if (attackerPlayer.revealState === 'hidden') {
-              attackerPlayer.revealState = 'targeting_group';
             }
-            const tagHtml = '<span class="text-[#ff5c77] font-extrabold">[Nhóm Chỉ Định]</span>';
-            const stealAmt = attackerPlayer.handBet;
-            if (!stolenFromUids.has(attackerPlayer.uid) && stealAmt > 0) {
-              stolenFromUids.add(attackerPlayer.uid);
+            // Nạn nhân bị bẫy Phản Đòn bắt: lần 1 lộ Nhóm, lần 2 lộ Role
+            advanceReveal(attackerPlayer, 1);
+
+            const maxSteal = Math.floor(attackerPlayer.handBet * stealRate);
+            const already = stolenByUid.get(attackerPlayer.uid) || 0;
+            const stealAmt = Math.max(0, maxSteal - already);
+            if (stealAmt > 0) {
+              stolenByUid.set(attackerPlayer.uid, already + stealAmt);
               remainingPot = Math.max(0, remainingPot - stealAmt);
               counterPlayer.points += stealAmt;
-              step1Logs.push(`🛡️ <strong>${escapeHtml(counterPlayer.name)} (Người Phản Đòn)</strong> bẫy thành công! Cướp <strong>${stealAmt.toLocaleString()} đ</strong> từ <strong>${escapeHtml(attackerPlayer.name)}</strong> ${tagHtml}.`);
-            } else {
-              step1Logs.push(`🛡️ <strong>${escapeHtml(counterPlayer.name)} (Người Phản Đòn)</strong> bẫy thành công <strong>${escapeHtml(attackerPlayer.name)}</strong> ${tagHtml}!`);
             }
+
+            skillEvents.push({
+              kind: 'steal',
+              actorUid: counterPlayer.uid,
+              actorName: counterPlayer.name,
+              victimUid: attackerPlayer.uid,
+              victimName: attackerPlayer.name,
+              stealAmt,
+              doubleHit: false
+            });
           });
-        } else {
-          // Trap missed -> 50% penalty into Pot, NO reveal, CD reduced to 2
+
+          counterPlayer.secretNotice = {
+            id: Date.now() + Math.random(),
+            text: `🛡️ Bẫy Phản Đòn thành công (${attackers.length} mục tiêu)!`,
+            tone: 'mint',
+            sound: 'chime'
+          };
+        } else if (counterPlayer) {
+          // Bẫy hụt -> phạt 50% điểm cược vào Pot, KHÔNG lộ vai, CD giảm còn 2
           const penalty = Math.floor(counterPlayer.handBet * 0.5);
           const actualPenalty = Math.min(penalty, counterPlayer.points);
           counterPlayer.points -= actualPenalty;
@@ -3368,11 +3371,16 @@
             tone: 'sunny',
             sound: 'boing'
           };
-          step2Logs.push(`⚠️ <strong>${escapeHtml(counterPlayer.name)}</strong> bị phạt 50% điểm cược (${actualPenalty.toLocaleString()} đ gộp vào Pot) do kỹ năng kích hoạt thất bại.`);
+          skillEvents.push({
+            kind: 'penalty',
+            actorUid: counterPlayer.uid,
+            actorName: counterPlayer.name,
+            penaltyAmt: actualPenalty
+          });
         }
       }
 
-      // ---------- STEP 2: XỬ LÝ NGƯỜI CHỈ ĐIỂM (HƯỚNG 2) ----------
+      // ---------- NỘI BỘ BƯỚC 2: XỬ LÝ KẺ CHỈ ĐIỂM (XỬ LÝ SAU BẪY) ----------
       const snitchAction = r.skillActions.find(a => a.roleId === 'nguoi_chi_diem');
       if (snitchAction && !snitchCaughtByTrap) {
         const snitchPlayer = r.players.find(p => p.uid === snitchAction.casterUid);
@@ -3380,16 +3388,39 @@
 
         if (snitchPlayer && targetPlayer) {
           if (targetPlayer.usedSkillThisHand) {
-            targetPlayer.revealState = 'revealed';
-            const stealAmt = targetPlayer.handBet;
-            if (!stolenFromUids.has(targetPlayer.uid) && stealAmt > 0) {
-              stolenFromUids.add(targetPlayer.uid);
+            // Kẻ Chỉ Điểm đúng 1 lần -> lộ nhóm [Chỉ Điểm / Phản Đòn], đúng lần 2 -> lộ vai
+            advanceReveal(snitchPlayer, 1);
+            // Nạn nhân: lần 1 lộ Nhóm, lần 2 (hoặc đã dính Phản Đòn trong cùng ván -> trùng kép) lộ thẳng Role
+            const isDoubleHit = hitInStep1Uids.has(targetPlayer.uid);
+            advanceReveal(targetPlayer, 1);
+
+            const maxSteal = Math.floor(targetPlayer.handBet * stealRate);
+            const already = stolenByUid.get(targetPlayer.uid) || 0;
+            const stealAmt = Math.max(0, maxSteal - already);
+            if (stealAmt > 0) {
+              stolenByUid.set(targetPlayer.uid, already + stealAmt);
               remainingPot = Math.max(0, remainingPot - stealAmt);
               snitchPlayer.points += stealAmt;
             }
-            step2Logs.push(`🎯 <strong>${escapeHtml(snitchPlayer.name)}</strong> Chỉ Điểm trúng phóc! Lộ thân phận <strong>${escapeHtml(targetPlayer.name)} (${ROLES[targetPlayer.roleId].name})</strong> và cướp <strong>${stealAmt.toLocaleString()} đ</strong>.`);
+
+            skillEvents.push({
+              kind: 'steal',
+              actorUid: snitchPlayer.uid,
+              actorName: snitchPlayer.name,
+              victimUid: targetPlayer.uid,
+              victimName: targetPlayer.name,
+              stealAmt,
+              doubleHit: isDoubleHit
+            });
+
+            snitchPlayer.secretNotice = {
+              id: Date.now() + Math.random(),
+              text: `🎯 Chỉ Điểm trúng phóc ${targetPlayer.name}!`,
+              tone: 'mint',
+              sound: 'chime'
+            };
           } else {
-            // Wrong Snitch -> 50% penalty into Pot, NO reveal, CD reduced to 3
+            // Chỉ Điểm sai -> phạt 50% điểm cược vào Pot, KHÔNG lộ vai, CD giảm còn 3
             const penalty = Math.floor(snitchPlayer.handBet * 0.5);
             const actualPenalty = Math.min(penalty, snitchPlayer.points);
             snitchPlayer.points -= actualPenalty;
@@ -3401,19 +3432,48 @@
               tone: 'sunny',
               sound: 'boing'
             };
-            step2Logs.push(`⚠️ <strong>${escapeHtml(snitchPlayer.name)}</strong> bị phạt 50% điểm cược (${actualPenalty.toLocaleString()} đ gộp vào Pot) do kỹ năng kích hoạt thất bại.`);
+            skillEvents.push({
+              kind: 'penalty',
+              actorUid: snitchPlayer.uid,
+              actorName: snitchPlayer.name,
+              penaltyAmt: actualPenalty
+            });
           }
         }
       }
 
-      // ---------- STEP 3: SO BÀI POKER & CHIA POT (CÓ SIDE POT) ----------
+      // Gộp & sắp xếp log kỹ năng theo loại (Cướp trước, Phạt sau) và theo tên người chơi
+      // để thứ tự hiển thị KHÔNG làm rò rỉ vai khi người chơi mới lộ nhóm [Chỉ Điểm / Phản Đòn]
+      skillEvents.sort((a, b) => {
+        if (a.kind !== b.kind) return a.kind === 'steal' ? -1 : 1;
+        return a.actorName.localeCompare(b.actorName, 'vi');
+      });
+
+      const soloSuffix = isSolo1v1 ? ' <span class="text-[#9b5de5] text-xs">(50% do Solo 1v1)</span>' : '';
+      const skillLogs = skillEvents.map(ev => {
+        if (ev.kind === 'penalty') {
+          return `⚠️ <strong>${escapeHtml(ev.actorName)}</strong> bị phạt 50% điểm cược (<strong>${ev.penaltyAmt.toLocaleString()} đ</strong> gộp vào Pot) do kỹ năng kích hoạt thất bại.`;
+        }
+        const actor = r.players.find(p => p.uid === ev.actorUid);
+        const victim = r.players.find(p => p.uid === ev.victimUid);
+        const actorTag = actor ? getPublicRevealTagHtml(actor) : '';
+        const victimTag = victim ? getPublicRevealTagHtml(victim) : '';
+        const doubleNote = ev.doubleHit ? ' <span class="text-[#ff5c77] font-extrabold">💥 Trúng kép — lộ thẳng vai!</span>' : '';
+
+        if (ev.stealAmt > 0) {
+          return `⚡ <strong>${escapeHtml(ev.actorName)}</strong> ${actorTag} kích hoạt kỹ năng thành công! Cướp <strong>${ev.stealAmt.toLocaleString()} đ</strong>${soloSuffix} từ <strong>${escapeHtml(ev.victimName)}</strong> ${victimTag}.${doubleNote}`;
+        }
+        return `⚡ <strong>${escapeHtml(ev.actorName)}</strong> ${actorTag} bắt bài thành công <strong>${escapeHtml(ev.victimName)}</strong> ${victimTag}!${doubleNote}`;
+      });
+
+      // ---------- SO BÀI POKER & CHIA POT (CÓ SIDE POT) ----------
       const contenders = r.players.filter(p => !p.eliminated && !p.folded);
       let carryOver = 0; // điểm lẻ không chia hết -> cộng sang ván tiếp theo
       if (contenders.length === 1) {
         const winner = contenders[0];
         winner.points += remainingPot;
         winnerUids = [winner.uid];
-        step3Logs.push(`🏆 <strong>${escapeHtml(winner.name)}</strong> ôm trọn Pot còn lại (<strong>${remainingPot.toLocaleString()} đ</strong>) vì đối thủ đã úp bài!`);
+        pokerLogs.push(`🏆 <strong>${escapeHtml(winner.name)}</strong> ôm trọn Pot còn lại (<strong>${remainingPot.toLocaleString()} đ</strong>) vì đối thủ đã úp bài!`);
       } else {
         const evals = contenders.map(p => ({
           player: p,
@@ -3421,8 +3481,8 @@
         })).sort((a, b) => b.eval.score - a.eval.score);
         const evalOf = new Map(evals.map(e => [e.player.uid, e.eval]));
 
-        // Tiền thực tế mỗi người còn góp vào Pot (người bị cướp cược thì đã mất phần này)
-        const effContrib = (p) => (stolenFromUids.has(p.uid) ? 0 : p.handBet);
+        // Tiền thực tế mỗi người còn góp vào Pot (trừ đúng phần đã bị cướp: 100% hoặc 50% khi 1v1)
+        const effContrib = (p) => Math.max(0, p.handBet - (stolenByUid.get(p.uid) || 0));
         const sumEff = r.players.reduce((acc, p) => acc + effContrib(p), 0);
         // Phần "tiền chết" ngoài cược: điểm lẻ ván trước + án phạt 50%
         const extraDead = Math.max(0, remainingPot - sumEff);
@@ -3456,10 +3516,10 @@
         // Chốt an toàn: không để điểm bốc hơi nếu có lệch tính toán
         const distributed = layers.reduce((acc, l) => acc + l.amount, 0);
         if (distributed < remainingPot) carryOver += remainingPot - distributed;
-        layerLogs.forEach(l => step3Logs.push(l));
+        layerLogs.forEach(l => pokerLogs.push(l));
 
         evals.forEach(e => {
-          step3Logs.push(`
+          pokerLogs.push(`
             <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border-2 border-[#3a233c]/20 mt-1">
               <span class="font-extrabold text-[#3a233c]">${escapeHtml(e.player.name)}</span>
               <div class="flex items-center gap-2">
@@ -3474,10 +3534,9 @@
       r.carryOver = carryOver;
       if (carryOver > 0) {
         const carryMsg = `🪙 Dư lẻ <strong>${carryOver.toLocaleString()} đ</strong> không chia hết, được cộng vào Pot ván tiếp theo.`;
-        // chèn ngay sau các dòng thắng/thua, trước bảng bài từng người
-        const firstDetail = step3Logs.findIndex(l => l.includes('<div'));
-        if (firstDetail === -1) step3Logs.push(carryMsg);
-        else step3Logs.splice(firstDetail, 0, carryMsg);
+        const firstDetail = pokerLogs.findIndex(l => l.includes('<div'));
+        if (firstDetail === -1) pokerLogs.push(carryMsg);
+        else pokerLogs.splice(firstDetail, 0, carryMsg);
       }
 
       r.players.forEach(p => {
@@ -3487,18 +3546,17 @@
         p.secretMagicianDraw = null;
       });
 
-      [...step1Logs, ...step2Logs].forEach(msg => pushRoomLog(r, msg, 'sunny'));
-      step3Logs.filter(l => !l.includes('<div')).forEach(msg => pushRoomLog(r, msg, 'mint'));
+      skillLogs.forEach(msg => pushRoomLog(r, msg, 'sunny'));
+      pokerLogs.filter(l => !l.includes('<div')).forEach(msg => pushRoomLog(r, msg, 'mint'));
 
       r.resolution = {
         handNumber: r.handNumber,
         finalPot: remainingPot,
+        isSolo1v1,
         carryOver,
         winnerUids,
-        community: r.community.map(c => ({ ...c })),
-        step1Logs,
-        step2Logs,
-        step3Logs
+        skillLogs,
+        pokerLogs
       };
     }
 
@@ -3523,7 +3581,7 @@
       if (roomData.status === 'LOBBY') {
         hasFlippedRoleCard = false;
         lastShownProphetKey = null; lastShownDisruptId = null; lastShownNoticeId = null;
-        hideResolutionModal();
+        document.getElementById('modal-resolution').classList.add('hidden');
         document.getElementById('modal-victory').classList.add('hidden');
         renderLobby();
       } else if (roomData.status === 'ROLE_DRAW') {
@@ -3533,7 +3591,7 @@
         renderGameArena();
         checkPrivateNotifications();
       } else if (roomData.status === 'TOURNAMENT_END') {
-        hideResolutionModal();
+        document.getElementById('modal-resolution').classList.add('hidden');
         renderGameArena();
         renderTournamentVictory();
       }
@@ -3686,7 +3744,6 @@
       document.getElementById('hud-hand').textContent = `Ván ${roomData.handNumber} / ${roomData.maxHands}`;
       document.getElementById('hud-blind').textContent = `Blind: ${sb} / ${bb}`;
       document.getElementById('hud-phase').textContent = phaseLabel(roomData.phase);
-      document.getElementById('table-phase').textContent = phaseLabel(roomData.phase);
       document.getElementById('table-pot').textContent = `${roomData.pot.toLocaleString()} đ`;
 
       // Community cards
@@ -3759,16 +3816,22 @@
         if (peekRole) {
           const rr = ROLES[p.roleId];
           roleBadge = `<span class="px-1.5 py-0.5 rounded-full bg-[#e9d8fd] border border-dashed border-[#9b5de5] text-[#3a233c] text-[9px] font-extrabold" title="Chế độ chơi thử: chỉ bạn thấy vai này. ✨ = đã dùng chiêu ván này, ⏳ = số ván hồi chiêu">${rr.icon} ${rr.name}${p.usedSkillThisHand ? ' ✨' : ''}${p.cooldown > 0 ? ` ⏳${p.cooldown}` : ''}</span>`;
-        } else if (p.revealState === 'targeting_group') {
-          roleBadge = `<span class="px-1.5 py-0.5 rounded-full bg-[#ffe5ec] border border-[#ff5c77] text-[#ef233c] text-[9px] font-extrabold">[Nhóm Chỉ Định]</span>`;
+        } else if ((p.revealState === 'group' || p.revealState === 'targeting_group') && p.roleId) {
+          const rr = ROLES[p.roleId];
+          const grpStyle = rr.group === 'counter'
+            ? 'bg-[#fef3c7] border-[#d98236] text-[#b45309]'
+            : rr.group === 'self'
+              ? 'bg-[#e0fbfc] border-[#0e7490] text-[#0e7490]'
+              : 'bg-[#ffe5ec] border-[#ff5c77] text-[#ef233c]';
+          roleBadge = `<span class="px-1.5 py-0.5 rounded-full border text-[9px] font-extrabold ${grpStyle}">[${rr.groupLabel}]</span>`;
         } else if (p.revealState === 'revealed' && p.roleId) {
-          roleBadge = `<span class="px-1.5 py-0.5 rounded-full bg-[#ffe37d] border border-[#3a233c] text-[#3a233c] text-[9px] font-extrabold">${ROLES[p.roleId].name}</span>`;
+          roleBadge = `<span class="px-1.5 py-0.5 rounded-full bg-[#ffe37d] border border-[#3a233c] text-[#3a233c] text-[9px] font-extrabold">${ROLES[p.roleId].icon} ${ROLES[p.roleId].name}</span>`;
         }
 
         // Speech bubble if recent (< 4.5s)
         const showBubble = p.lastBubble && (now - p.lastBubble.ts < 4500);
         const bubbleHtml = showBubble
-          ? `<div class="speech-bubble !absolute -top-9 inset-x-0 mx-auto w-max max-w-full whitespace-nowrap px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] z-30">${escapeHtml(p.lastBubble.text)}</div>`
+          ? `<div class="speech-bubble absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 text-[11px] z-30">${escapeHtml(p.lastBubble.text)}</div>`
           : '';
 
         // Cards: show at RESOLUTION (if not folded) or if local player is Thiên Nhãn who peeked that card
@@ -3785,20 +3848,20 @@
         }
 
         seatEl.innerHTML = `
-          <div class="relative rounded-2xl bg-[#fffdf7] border-[2.5px] border-[#3a233c] shadow-[0_4px_0_#3a233c] p-1.5 sm:p-2 transition ${isTurn ? 'seat-active' : ''} ${p.folded || p.eliminated ? 'seat-folded' : ''}">
+          <div class="relative rounded-2xl bg-[#fffdf7] border-[2.5px] border-[#3a233c] shadow-[0_4px_0_#3a233c] p-2 transition ${isTurn ? 'seat-active' : ''} ${p.folded || p.eliminated ? 'seat-folded' : ''}">
             ${bubbleHtml}
             ${cardsHtml}
             <div class="flex items-center gap-1.5">
-              <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0">${getChibiSVG(portraitKey)}</div>
+              <div class="w-9 h-9 shrink-0">${getChibiSVG(portraitKey)}</div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-extrabold text-[11px] text-[#3a233c] truncate">${escapeHtml(p.name)}</span>
-                  ${isDealer ? '<span title="Người chia bài (Dealer)" class="w-5 h-5 rounded-full bg-[#ff5c77] border-2 border-[#3a233c] text-white text-[12px] leading-none font-black flex items-center justify-center shrink-0 shadow-[0_2px_0_#3a233c]">D</span>' : ''}
+                  ${isDealer ? '<span class="w-4 h-4 rounded-full bg-[#ffe37d] border border-[#3a233c] text-[#3a233c] text-[9px] font-black flex items-center justify-center shrink-0">D</span>' : ''}
                 </div>
                 <div class="text-xs font-black text-[#d98236]">${p.points.toLocaleString()} đ</div>
               </div>
             </div>
-            <div class="mt-1 pt-1 border-t border-dashed border-[#3a233c]/20 flex flex-wrap items-center justify-between gap-1">
+            <div class="mt-1 pt-1 border-t border-dashed border-[#3a233c]/20 flex items-center justify-between gap-1">
               ${roleBadge}
               <span class="text-[10px] font-bold text-[#6b4c6e]">
                 ${p.left ? '<span class="text-[#ef233c]">Đã rời</span>' : p.eliminated ? '<span class="text-[#ef233c]">Bị loại</span>' : p.folded ? '<span class="text-[#ef233c]">Úp bài</span>' : p.allIn ? '<span class="text-[#9b5de5]">All-in!</span>' : `Cược: ${p.handBet.toLocaleString()}`}
@@ -3813,19 +3876,6 @@
       document.getElementById('human-chibi-avatar').innerHTML = getChibiSVG(me.roleId || 'mystery');
       document.getElementById('human-name-label').textContent = `${me.name}`;
       document.getElementById('human-role-badge').textContent = myRole ? `${myRole.icon} ${myRole.name}` : '?';
-      const dealerBadge = document.getElementById('human-dealer-badge');
-      dealerBadge.classList.toggle('hidden', roomData.dealerIndex !== myIdx);
-      dealerBadge.classList.toggle('flex', roomData.dealerIndex === myIdx);
-      // Báo cho người chơi biết vai của mình đã bị lộ
-      const revealTag = document.getElementById('human-reveal-tag');
-      const avatarEl = document.getElementById('human-chibi-avatar');
-      const exposed = me.revealState === 'revealed' || me.revealState === 'targeting_group';
-      revealTag.classList.toggle('hidden', !exposed);
-      if (exposed) {
-        revealTag.textContent = me.revealState === 'revealed' ? '👁️ Vai đã bị lộ!' : '⚠️ Đã lộ [Nhóm Chỉ Định]';
-      }
-      avatarEl.classList.toggle('ring-4', exposed);
-      avatarEl.classList.toggle('ring-[#ff5c77]', exposed);
       document.getElementById('human-points').textContent = `${me.points.toLocaleString()} đ`;
       document.getElementById('human-bet-info').textContent = `Cược ván này: ${me.handBet.toLocaleString()} đ`;
 
@@ -3863,12 +3913,6 @@
         } else if (me.cooldown > 0) {
           skillNameEl.textContent = `Hồi chiêu: ${me.cooldown} ván`;
           skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
-        } else if ((me.roleId === 'nguoi_chi_diem' || me.roleId === 'ke_phan_don') && me.folded) {
-          skillNameEl.textContent = 'Đã úp bài';
-          skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
-        } else if ((me.roleId === 'nguoi_chi_diem' || me.roleId === 'ke_phan_don') && !(me.handBet > 0)) {
-          skillNameEl.textContent = 'Cần đặt cược';
-          skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
         } else if (!myRole.validPhases.includes(roomData.phase)) {
           skillNameEl.textContent = myRole.timingText;
           skillBtn.className = 'btn-chibi btn-cream px-3.5 py-2.5 rounded-2xl text-left min-w-[148px]';
@@ -3893,12 +3937,6 @@
       const maxTarget = me.roundBet + me.points;
       slider.min = minTarget;
       slider.max = Math.max(minTarget, maxTarget);
-      // Đưa thanh Mức tố về mức tối thiểu mỗi khi sang ván / giai đoạn mới / có người tố / tới lượt mình
-      const sliderKey = `${roomData.handNumber}_${roomData.phase}_${roomData.currentBet}_${isMyTurn ? 1 : 0}`;
-      if (sliderKey !== lastSliderKey) {
-        lastSliderKey = sliderKey;
-        slider.value = minTarget;
-      }
       if (Number(slider.value) < minTarget || Number(slider.value) > maxTarget) {
         slider.value = minTarget;
       }
@@ -3916,7 +3954,7 @@
       if (roomData.phase === 'RESOLUTION' && roomData.resolution) {
         renderResolutionModal(roomData.resolution);
       } else {
-        hideResolutionModal();
+        document.getElementById('modal-resolution').classList.add('hidden');
       }
 
       renderBattleLog(roomData.logs || []);
@@ -3982,7 +4020,6 @@
 
       if (lastCelebratedResHand !== res.handNumber) {
         lastCelebratedResHand = res.handNumber;
-        resolutionHidden = false;
         if (currentUser && res.winnerUids && res.winnerUids.includes(currentUser.uid)) {
           SFX.fanfare();
           if (res.finalPot >= 800) launchConfetti(55);
@@ -3991,29 +4028,25 @@
         }
       }
 
+      const sLogs = res.skillLogs || [...(res.step1Logs || []), ...(res.step2Logs || [])];
+      const pLogs = res.pokerLogs || res.step3Logs || [];
+      const soloBadge = res.isSolo1v1
+        ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-[#e9d8fd] border border-[#3a233c] text-[10px] text-[#3a233c]">⚔️ Solo 1v1: cướp 50%</span>'
+        : '';
+
       document.getElementById('res-steps').innerHTML = `
         <div class="p-3.5 rounded-2xl bg-[#fef3c7] border-2 border-[#3a233c]">
-          <div class="text-xs font-extrabold uppercase text-[#d98236] mb-1.5">Bước 1: Xử lý Bẫy Phản Đòn 🛡️</div>
-          <div class="text-xs sm:text-sm space-y-1 text-[#3a233c] font-bold">
-            ${res.step1Logs.length ? res.step1Logs.map(l => `<div>${l}</div>`).join('') : '<div class="text-[#6b4c6e] italic">Không có bẫy Phản Đòn nào được kích hoạt.</div>'}
+          <div class="text-xs font-extrabold uppercase text-[#d98236] mb-1.5 flex items-center flex-wrap gap-1">
+            <span>Bước 1: Xử lý [Chỉ Điểm / Phản Đòn] &amp; Án Phạt 50% ⚡</span>${soloBadge}
           </div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-[#ffe5ec] border-2 border-[#3a233c]">
-          <div class="text-xs font-extrabold uppercase text-[#ef233c] mb-1.5">Bước 2: Xử lý Kẻ Chỉ Điểm & Án Phạt 50% 🎯</div>
-          <div class="text-xs sm:text-sm space-y-1 text-[#3a233c] font-bold">
-            ${res.step2Logs.length ? res.step2Logs.map(l => `<div>${l}</div>`).join('') : '<div class="text-[#6b4c6e] italic">Không có Chỉ Điểm hoặc án phạt nào xảy ra.</div>'}
-          </div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-[#fffdf7] border-2 border-[#3a233c]">
-          <div class="text-xs font-extrabold uppercase text-[#3a233c] mb-2">🃏 5 Lá Bài Chung Trên Bàn</div>
-          <div class="flex items-center justify-center gap-1.5 sm:gap-2">
-            ${(res.community || roomData.community || []).map(c => renderCardHTML(c, 'sm')).join('') || '<span class="text-xs text-[#6b4c6e] italic">Chưa có bài chung (ván kết thúc sớm).</span>'}
+          <div class="text-xs sm:text-sm space-y-1.5 text-[#3a233c] font-bold">
+            ${sLogs.length ? sLogs.map(l => `<div>${l}</div>`).join('') : '<div class="text-[#6b4c6e] italic">Không có kỹ năng Chỉ Điểm / Phản Đòn hoặc án phạt nào xảy ra.</div>'}
           </div>
         </div>
         <div class="p-3.5 rounded-2xl bg-[#d8f3dc] border-2 border-[#3a233c]">
-          <div class="text-xs font-extrabold uppercase text-[#1b7a4e] mb-1.5">Bước 3: So Bài Poker & Chia Pot 🏆</div>
+          <div class="text-xs font-extrabold uppercase text-[#1b7a4e] mb-1.5">Bước 2: So Bài Poker &amp; Chia Pot 🏆</div>
           <div class="text-xs sm:text-sm space-y-1 text-[#3a233c] font-bold">
-            ${res.step3Logs.map(l => `<div>${l}</div>`).join('')}
+            ${pLogs.map(l => `<div>${l}</div>`).join('')}
           </div>
         </div>
       `;
@@ -4021,26 +4054,7 @@
       const hostFlag = isHost();
       document.getElementById('btn-next-hand').classList.toggle('hidden', !hostFlag);
       document.getElementById('guest-waiting-next').classList.toggle('hidden', hostFlag);
-      document.getElementById('modal-resolution').classList.toggle('hidden', resolutionHidden);
-      document.getElementById('res-reopen-bar').classList.toggle('hidden', !resolutionHidden);
-      document.getElementById('res-reopen-next').classList.toggle('hidden', !(resolutionHidden && hostFlag));
-    }
-
-    let lastSliderKey = null;
-    let resolutionHidden = false;
-    function hideResolutionBoard() {
-      SFX.pop();
-      resolutionHidden = true;
-      if (roomData && roomData.resolution) renderResolutionModal(roomData.resolution);
-    }
-    function showResolutionBoard() {
-      SFX.pop();
-      resolutionHidden = false;
-      if (roomData && roomData.resolution) renderResolutionModal(roomData.resolution);
-    }
-    function hideResolutionModal() {
-      document.getElementById('modal-resolution').classList.add('hidden');
-      document.getElementById('res-reopen-bar').classList.add('hidden');
+      document.getElementById('modal-resolution').classList.remove('hidden');
     }
 
     function renderTournamentVictory() {
@@ -4138,6 +4152,77 @@
       sendAction('SKIP_PRESHOWDOWN');
     }
 
+    let selectedTrapUids = [];
+
+    function renderTrapTargetList() {
+      const me = getMe();
+      if (!me || !roomData) return;
+      const candidates = roomData.players.filter(p => !p.eliminated);
+      const maxPick = Math.min(2, candidates.length);
+      const list = document.getElementById('target-list');
+
+      list.innerHTML = candidates.map(p => {
+        const isSelected = selectedTrapUids.includes(p.uid);
+        const pubTag = p.uid !== me.uid && !practice.active
+          ? (p.revealState === 'revealed' && p.roleId ? ` <span class="text-[10px] text-[#ff5c77]">(${ROLES[p.roleId].name})</span>`
+            : (p.revealState === 'group' && p.roleId ? ` <span class="text-[10px] text-[#9b5de5]">[${ROLES[p.roleId].groupLabel}]</span>` : ''))
+          : '';
+        const pracTag = practice.active && practice.showRoles && p.roleId && p.uid !== me.uid
+          ? ` <span class="text-[10px] text-[#9b5de5]">(${ROLES[p.roleId].name}${p.usedSkillThisHand ? ' ✨ đã dùng chiêu' : ''})</span>`
+          : '';
+        return `
+          <button onclick="toggleTrapTarget('${p.uid}')"
+            class="btn-chibi w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between text-left ${isSelected ? 'bg-[#ffe5ec] ring-4 ring-[#f15bb5]/60' : 'btn-cream'}">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 shrink-0">${getChibiSVG((p.revealState === 'revealed' || (practice.active && practice.showRoles)) && p.roleId ? p.roleId : 'mystery')}</div>
+              <div>
+                <div class="font-extrabold text-sm text-[#3a233c]">${escapeHtml(p.name)} ${p.uid === me.uid ? '(Bản thân)' : ''}${pracTag || pubTag}</div>
+                <div class="text-[11px] font-bold text-[#6b4c6e]">Đã cược ván này: ${p.handBet.toLocaleString()} đ</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl border-2 border-[#3a233c] text-xs font-extrabold ${isSelected ? 'bg-[#6ee7b7] text-[#3a233c]' : 'bg-[#ffe37d] text-[#3a233c]'}">
+              ${isSelected ? '✓ Đã chọn' : 'Chọn'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const btn = document.getElementById('btn-confirm-trap');
+      btn.classList.remove('hidden');
+      btn.disabled = selectedTrapUids.length === 0;
+      btn.textContent = `🛡️ Xác nhận đặt bẫy (${selectedTrapUids.length}/${maxPick})`;
+    }
+
+    function toggleTrapTarget(targetUid) {
+      if (!roomData) return;
+      const aliveCount = roomData.players.filter(p => !p.eliminated).length;
+      const maxPick = Math.min(2, aliveCount);
+      const idx = selectedTrapUids.indexOf(targetUid);
+      if (idx !== -1) {
+        selectedTrapUids.splice(idx, 1);
+        SFX.pop();
+      } else {
+        if (selectedTrapUids.length >= maxPick) {
+          SFX.boing();
+          showToast(`Chỉ được chọn tối đa ${maxPick} người chơi khác nhau nha!`, 'coral');
+          return;
+        }
+        selectedTrapUids.push(targetUid);
+        SFX.pop();
+      }
+      renderTrapTargetList();
+    }
+
+    function confirmTrapTargets() {
+      if (selectedTrapUids.length === 0) return;
+      const picked = [...selectedTrapUids];
+      selectedTrapUids = [];
+      closeTargetModal();
+      SFX.magic();
+      sendAction('CAST_SKILL', { targetUids: picked });
+      showToast(`🛡️ Đã đặt bẫy ẩn lên ${picked.length} mục tiêu!`, 'candy');
+    }
+
     function openSkillAction() {
       const me = getMe();
       if (!me || !roomData || !canPlayerCastSkillOnRoom(roomData, me)) return;
@@ -4151,102 +4236,47 @@
         return;
       }
 
-      document.getElementById('target-modal-title').textContent = `${role.icon} ${role.skillName} — Chọn Mục Tiêu`;
-      document.getElementById('target-modal-desc').textContent = role.desc;
-
+      const confirmTrapBtn = document.getElementById('btn-confirm-trap');
       if (me.roleId === 'ke_phan_don') {
-        trapSelection = [];
-        document.getElementById('target-modal-title').textContent = `${role.icon} ${role.skillName} — Chọn tối đa 2 người`;
+        selectedTrapUids = [];
+        document.getElementById('target-modal-title').textContent = `${role.icon} ${role.skillName} — Chọn tối đa 2 Mục Tiêu`;
+        document.getElementById('target-modal-desc').textContent = role.desc;
         renderTrapTargetList();
         document.getElementById('modal-target').classList.remove('hidden');
         return;
       }
-      document.getElementById('target-select-count').classList.add('hidden');
-      document.getElementById('target-confirm-btn').classList.add('hidden');
+
+      confirmTrapBtn.classList.add('hidden');
+      document.getElementById('target-modal-title').textContent = `${role.icon} ${role.skillName} — Chọn Mục Tiêu`;
+      document.getElementById('target-modal-desc').textContent = role.desc;
 
       const list = document.getElementById('target-list');
-      const candidates = roomData.players.filter(p => {
-        if (p.eliminated) return false;
-        if (me.roleId === 'ke_phan_don') return true;
-        return p.uid !== me.uid;
-      });
+      const candidates = roomData.players.filter(p => !p.eliminated && p.uid !== me.uid);
 
-      list.innerHTML = candidates.map(p => `
-        <button onclick="confirmSkillTarget('${p.uid}')"
-          class="btn-chibi btn-cream w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between text-left">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 shrink-0">${getChibiSVG((p.revealState === 'revealed' || (practice.active && practice.showRoles)) && p.roleId ? p.roleId : 'mystery')}</div>
-            <div>
-              <div class="font-extrabold text-sm text-[#3a233c]">${escapeHtml(p.name)} ${p.uid === me.uid ? '(Bản thân)' : ''}${practice.active && practice.showRoles && p.roleId && p.uid !== me.uid ? ` <span class="text-[10px] text-[#9b5de5]">(${ROLES[p.roleId].name}${p.usedSkillThisHand ? ' ✨ đã dùng chiêu' : ''})</span>` : ''}</div>
-              <div class="text-[11px] font-bold text-[#6b4c6e]">Đã cược ván này: ${p.handBet.toLocaleString()} đ</div>
+      list.innerHTML = candidates.map(p => {
+        const pubTag = !practice.active
+          ? (p.revealState === 'revealed' && p.roleId ? ` <span class="text-[10px] text-[#ff5c77]">(${ROLES[p.roleId].name})</span>`
+            : (p.revealState === 'group' && p.roleId ? ` <span class="text-[10px] text-[#9b5de5]">[${ROLES[p.roleId].groupLabel}]</span>` : ''))
+          : '';
+        const pracTag = practice.active && practice.showRoles && p.roleId
+          ? ` <span class="text-[10px] text-[#9b5de5]">(${ROLES[p.roleId].name}${p.usedSkillThisHand ? ' ✨ đã dùng chiêu' : ''})</span>`
+          : '';
+        return `
+          <button onclick="confirmSkillTarget('${p.uid}')"
+            class="btn-chibi btn-cream w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 shrink-0">${getChibiSVG((p.revealState === 'revealed' || (practice.active && practice.showRoles)) && p.roleId ? p.roleId : 'mystery')}</div>
+              <div>
+                <div class="font-extrabold text-sm text-[#3a233c]">${escapeHtml(p.name)}${pracTag || pubTag}</div>
+                <div class="text-[11px] font-bold text-[#6b4c6e]">Đã cược ván này: ${p.handBet.toLocaleString()} đ</div>
+              </div>
             </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-xl bg-[#ffe37d] border-2 border-[#3a233c] text-xs font-extrabold text-[#3a233c]">Chọn →</span>
-        </button>
-      `).join('');
+            <span class="px-2.5 py-1 rounded-xl bg-[#ffe37d] border-2 border-[#3a233c] text-xs font-extrabold text-[#3a233c]">Chọn →</span>
+          </button>
+        `;
+      }).join('');
 
       document.getElementById('modal-target').classList.remove('hidden');
-    }
-
-    // ---- Người Phản Đòn: chọn tối đa 2 người mang bẫy ----
-    let trapSelection = [];
-
-    function renderTrapTargetList() {
-      const me = getMe();
-      if (!me || !roomData) return;
-      const list = document.getElementById('target-list');
-      const candidates = roomData.players.filter(p => !p.eliminated && !p.left);
-      list.innerHTML = candidates.map(p => {
-        const on = trapSelection.includes(p.uid);
-        const roleTag = practice.active && practice.showRoles && p.roleId && p.uid !== me.uid
-          ? ` <span class="text-[10px] text-[#9b5de5]">(${ROLES[p.roleId].name}${p.usedSkillThisHand ? ' ✨ đã dùng chiêu' : ''})</span>` : '';
-        return `
-        <button onclick="toggleTrapTarget('${p.uid}')"
-          class="btn-chibi ${on ? 'btn-mint' : 'btn-cream'} w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between text-left">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 shrink-0">${getChibiSVG((p.revealState === 'revealed' || (practice.active && practice.showRoles)) && p.roleId ? p.roleId : 'mystery')}</div>
-            <div>
-              <div class="font-extrabold text-sm text-[#3a233c]">${escapeHtml(p.name)} ${p.uid === me.uid ? '(Bản thân)' : ''}${roleTag}</div>
-              <div class="text-[11px] font-bold text-[#6b4c6e]">Đã cược ván này: ${p.handBet.toLocaleString()} đ</div>
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-xl ${on ? 'bg-white' : 'bg-[#ffe37d]'} border-2 border-[#3a233c] text-xs font-extrabold text-[#3a233c]">${on ? '✓ Đã chọn' : 'Chọn'}</span>
-        </button>`;
-      }).join('');
-      const count = document.getElementById('target-select-count');
-      count.textContent = `Đã chọn ${trapSelection.length}/2 người`;
-      count.classList.remove('hidden');
-      const btn = document.getElementById('target-confirm-btn');
-      btn.classList.remove('hidden');
-      btn.disabled = trapSelection.length === 0;
-      btn.style.opacity = trapSelection.length === 0 ? '0.5' : '1';
-    }
-
-    function toggleTrapTarget(uid) {
-      SFX.pop();
-      const i = trapSelection.indexOf(uid);
-      if (i >= 0) {
-        trapSelection.splice(i, 1);
-      } else {
-        if (trapSelection.length >= 2) {
-          showToast('Chỉ đặt bẫy được tối đa 2 người thôi nha~', 'sunny');
-          return;
-        }
-        trapSelection.push(uid);
-      }
-      renderTrapTargetList();
-    }
-
-    function confirmTrapTargets() {
-      if (trapSelection.length < 1 || trapSelection.length > 2) return;
-      const targetUids = [...trapSelection];
-      trapSelection = [];
-      closeTargetModal();
-      SFX.magic();
-      const me = getMe();
-      const role = me ? ROLES[me.roleId] : null;
-      sendAction('CAST_SKILL', { targetUids });
-      if (role) showToast(`✨ Đã kích hoạt ẩn ${role.skillName}!`, 'candy');
     }
 
     function confirmSkillTarget(targetUid) {
@@ -4273,7 +4303,7 @@
     }
 
     function sendMagicianChoice(swapIndex) {
-      if (swapIndex !== 0 && swapIndex !== 1) return; // bắt buộc chọn 1 trong 2 lá tẩy
+      if (swapIndex !== 0 && swapIndex !== 1) return;
       document.getElementById('modal-magician').classList.add('hidden');
       SFX.chime();
       sendAction('MAGICIAN_CHOICE', { swapIndex });
@@ -4390,7 +4420,10 @@
         <div class="p-3 rounded-2xl bg-[#fffdf7] border-2 border-[#3a233c] shadow-[0_3px_0_#3a233c] flex gap-2.5 items-start">
           <div class="w-14 h-14 shrink-0">${getChibiSVG(r.id)}</div>
           <div class="min-w-0">
-            <div class="font-extrabold text-sm text-[#3a233c]">${r.name}</div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-extrabold text-sm text-[#3a233c]">${r.name}</span>
+              <span class="px-1.5 py-0.5 rounded-full border border-[#3a233c] text-[9px] font-extrabold text-[#3a233c]" style="background:${r.badgeBg}">${r.groupLabel}</span>
+            </div>
             <div class="text-[11px] font-extrabold text-[#f15bb5]">${r.skillName} • CD: ${r.cooldown} ván${r.missLabel ? ` (${r.missLabel})` : ''}</div>
             <p class="text-[11px] font-bold text-[#6b4c6e] mt-1 leading-snug">${r.desc}</p>
             <div class="text-[10px] font-extrabold text-[#269963] mt-1">⏱️ ${r.timingText}</div>
@@ -4398,51 +4431,6 @@
         </div>
       `).join('');
     }
-
-    // Bảng xếp hạng bài poker (ví dụ minh họa + đánh dấu bộ bài hiện tại của bạn)
-    const HAND_RANKING = [
-      { tier: 9, name: 'Sảnh Chúa', en: 'Royal Flush', desc: '10-J-Q-K-A cùng chất', color: '#ffd166', cards: [['10','♥',1],['J','♥',1],['Q','♥',1],['K','♥',1],['A','♥',1]] },
-      { tier: 8, name: 'Thùng Phá Sảnh', en: 'Straight Flush', desc: '5 lá liên tiếp cùng chất', color: '#ff8fab', cards: [['4','♠',1],['5','♠',1],['6','♠',1],['7','♠',1],['8','♠',1]] },
-      { tier: 7, name: 'Tứ Quý', en: 'Four of a Kind', desc: '4 lá cùng số', color: '#f15bb5', cards: [['A','♠',1],['A','♥',1],['A','♣',1],['A','♦',1],['8','♠',0]] },
-      { tier: 6, name: 'Cù Lũ', en: 'Full House', desc: '1 sám cô + 1 đôi', color: '#c77dff', cards: [['Q','♠',1],['Q','♥',1],['Q','♣',1],['6','♣',1],['6','♥',1]] },
-      { tier: 5, name: 'Thùng', en: 'Flush', desc: '5 lá cùng chất', color: '#9b5de5', cards: [['K','♦',1],['9','♦',1],['7','♦',1],['4','♦',1],['2','♦',1]] },
-      { tier: 4, name: 'Sảnh', en: 'Straight', desc: '5 lá liên tiếp khác chất', color: '#4cc9f0', cards: [['3','♠',1],['4','♥',1],['5','♦',1],['6','♣',1],['7','♥',1]] },
-      { tier: 3, name: 'Sám Cô', en: 'Three of a Kind', desc: '3 lá cùng số', color: '#6ee7b7', cards: [['K','♠',1],['K','♥',1],['K','♣',1],['5','♣',0],['8','♥',0]] },
-      { tier: 2, name: 'Thú (2 Đôi)', en: 'Two Pair', desc: '2 đôi khác số', color: '#a7e36b', cards: [['9','♠',1],['9','♥',1],['5','♥',1],['5','♦',1],['3','♠',0]] },
-      { tier: 1, name: 'Một Đôi', en: 'One Pair', desc: '2 lá cùng số', color: '#ffe37d', cards: [['6','♣',1],['6','♠',1],['9','♠',0],['10','♥',0],['2','♥',0]] },
-      { tier: 0, name: 'Mậu Thầu', en: 'High Card', desc: 'Không có bộ nào, so lá cao nhất', color: '#d9d9e3', cards: [['K','♣',1],['8','♥',0],['6','♠',0],['4','♦',0],['3','♠',0]] }
-    ];
-
-    function openRankingModal() {
-      SFX.pop();
-      let myTier = null;
-      const me = typeof getMe === 'function' ? getMe() : null;
-      if (me && roomData && me.cards && me.cards.length === 2 && roomData.community && me.cards.length + roomData.community.length >= 5) {
-        myTier = evaluateBestHand([...me.cards, ...roomData.community]).tier;
-      }
-      document.getElementById('ranking-list').innerHTML = HAND_RANKING.map((h, i) => {
-        const cardsHtml = h.cards.map(([label, suit, used]) => {
-          const red = suit === '♥' || suit === '♦';
-          const c = { label, suit, color: red ? 'card-red' : 'card-black' };
-          return `<div class="${used ? '' : 'opacity-40 saturate-50'}">${renderCardHTML(c, 'sm')}</div>`;
-        }).join('');
-        const mine = myTier === h.tier;
-        return `
-          <div class="rounded-2xl border-[2.5px] border-[#3a233c] p-2.5 shadow-[0_3px_0_#3a233c] ${mine ? 'bg-[#e0fbfc] ring-4 ring-[#ffd166]' : 'bg-[#fffdf7]'}">
-            <div class="flex items-center gap-2.5 mb-2">
-              <div class="w-9 h-9 shrink-0 rounded-full border-[2.5px] border-[#3a233c] flex items-center justify-center font-black text-sm text-[#3a233c] shadow-[0_2px_0_#3a233c]" style="background:${h.color}">#${i + 1}</div>
-              <div class="min-w-0 flex-1">
-                <div class="font-extrabold text-sm text-[#3a233c] leading-tight">${h.name} <span class="text-[10px] text-[#6b4c6e] font-bold">${h.en}</span></div>
-                <div class="text-[11px] font-bold text-[#6b4c6e] leading-tight">${h.desc}</div>
-              </div>
-              ${mine ? '<span class="px-2 py-0.5 rounded-full bg-[#ffd166] border-2 border-[#3a233c] text-[10px] font-extrabold text-[#3a233c] shrink-0">⭐ Bài bạn</span>' : ''}
-            </div>
-            <div class="flex items-center justify-center gap-1.5 sm:gap-2">${cardsHtml}</div>
-          </div>`;
-      }).join('');
-      document.getElementById('modal-ranking').classList.remove('hidden');
-    }
-    function closeRankingModal() { SFX.pop(); document.getElementById('modal-ranking').classList.add('hidden'); }
 
     function openRulesModal() { SFX.pop(); document.getElementById('modal-rules').classList.remove('hidden'); }
     function closeRulesModal() { SFX.pop(); document.getElementById('modal-rules').classList.add('hidden'); }
@@ -4473,10 +4461,6 @@
     window.switchSidebarTab = switchSidebarTab;
     window.updateRaiseLabel = updateRaiseLabel;
     window.openRulesModal = openRulesModal;
-    window.openRankingModal = openRankingModal;
-    window.hideResolutionBoard = hideResolutionBoard;
-    window.showResolutionBoard = showResolutionBoard;
-    window.closeRankingModal = closeRankingModal;
     window.closeRulesModal = closeRulesModal;
     window.closeTargetModal = closeTargetModal;
     window.closeProphetModal = closeProphetModal;
